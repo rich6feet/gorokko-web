@@ -3,7 +3,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Attribution from '../components/Attribution.astro';
-import Tags from '../components/Tags.astro';
+import SiteHead from '../components/SiteHead.astro';
 import { site } from '../config/site';
 
 interface Props {
@@ -26,99 +26,69 @@ const {
   ctaHref,
   ctaLabel,
 } = Astro.props;
-const canonical = new URL(Astro.url.pathname, site.origin);
-const socialImage = new URL(image, site.origin);
-const schema = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: site.name,
-  url: site.origin,
-  description: site.defaultDescription,
-};
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <meta id="theme-color" name="theme-color" content="#f2f0e9" />
-    <script is:inline>
-      (() => {
-        const root = document.documentElement;
-        const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
-        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-        const themeColors = { light: '#f2f0e9', dark: '#0d1110' };
-        let manualTheme = null;
-        let transitionTimer;
+    <SiteHead title={title} description={description} noindex={noindex} image={image}>
+      <script is:inline>
+        (() => {
+          const root = document.documentElement;
+          const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+          const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+          const themeColors = { light: '#f2f0e9', dark: '#0d1110' };
+          let manualTheme = null;
+          let transitionTimer;
 
-        const currentTheme = () => root.dataset.theme === 'dark' ? 'dark' : 'light';
-        const updateThemeColor = (theme) => {
-          document.querySelector('#theme-color')?.setAttribute('content', themeColors[theme]);
-        };
-        const applyTheme = (theme, source = 'manual', emit = true) => {
-          if (theme !== 'light' && theme !== 'dark') return currentTheme();
-          if (source === 'system' || source === 'initial') manualTheme = null;
-          else if (source !== 'sync') manualTheme = theme;
+          const currentTheme = () => root.dataset.theme === 'dark' ? 'dark' : 'light';
+          const updateThemeColor = (theme) => {
+            document.querySelector('#theme-color')?.setAttribute('content', themeColors[theme]);
+          };
+          const applyTheme = (theme, source = 'manual', emit = true) => {
+            if (theme !== 'light' && theme !== 'dark') return currentTheme();
+            if (source === 'system' || source === 'initial') manualTheme = null;
+            else if (source !== 'sync') manualTheme = theme;
 
-          const shouldAnimate = source !== 'initial' && source !== 'system' && !reducedMotion.matches;
-          if (shouldAnimate) {
-            root.classList.add('is-theme-changing');
-            window.clearTimeout(transitionTimer);
-            transitionTimer = window.setTimeout(() => root.classList.remove('is-theme-changing'), 360);
-          }
+            const shouldAnimate = source !== 'initial' && source !== 'system' && !reducedMotion.matches;
+            if (shouldAnimate) {
+              root.classList.add('is-theme-changing');
+              window.clearTimeout(transitionTimer);
+              transitionTimer = window.setTimeout(() => root.classList.remove('is-theme-changing'), 360);
+            }
 
-          root.dataset.theme = theme;
-          root.style.colorScheme = theme;
-          updateThemeColor(theme);
-          if (emit) {
-            window.dispatchEvent(new CustomEvent('rokko:themechange', {
-              detail: { theme, source },
-            }));
-          }
-          return theme;
-        };
+            root.dataset.theme = theme;
+            root.style.colorScheme = theme;
+            updateThemeColor(theme);
+            if (emit) {
+              window.dispatchEvent(new CustomEvent('rokko:themechange', {
+                detail: { theme, source },
+              }));
+            }
+            return theme;
+          };
 
-        window.__rokkoTheme = {
-          get: currentTheme,
-          set: (theme, source = 'manual') => applyTheme(theme, source),
-          toggle: (source = 'manual') => applyTheme(currentTheme() === 'dark' ? 'light' : 'dark', source),
-          useSystem: () => applyTheme(systemTheme.matches ? 'dark' : 'light', 'system'),
-        };
+          window.__rokkoTheme = {
+            get: currentTheme,
+            set: (theme, source = 'manual') => applyTheme(theme, source),
+            toggle: (source = 'manual') => applyTheme(currentTheme() === 'dark' ? 'light' : 'dark', source),
+            useSystem: () => applyTheme(systemTheme.matches ? 'dark' : 'light', 'system'),
+          };
 
-        applyTheme(systemTheme.matches ? 'dark' : 'light', 'initial', false);
-        systemTheme.addEventListener('change', (event) => {
-          if (manualTheme === null) applyTheme(event.matches ? 'dark' : 'light', 'system');
-        });
-        window.addEventListener('rokko:themechange', (event) => {
-          const detail = event.detail || {};
-          if (detail.theme !== 'light' && detail.theme !== 'dark') return;
-          if (detail.source !== 'system' && detail.source !== 'initial') manualTheme = detail.theme;
-          if (currentTheme() !== detail.theme) applyTheme(detail.theme, 'sync', false);
-          else updateThemeColor(detail.theme);
-        });
-      })();
-    </script>
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
-    <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/brand/favicon-32.png" sizes="32x32" type="image/png" />
-    <link rel="apple-touch-icon" href="/brand/apple-touch-icon-180.png" />
-    <link rel="manifest" href="/brand/site.webmanifest" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Rokko" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={socialImage} />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={socialImage} />
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
-    <Tags />
+          applyTheme(systemTheme.matches ? 'dark' : 'light', 'initial', false);
+          systemTheme.addEventListener('change', (event) => {
+            if (manualTheme === null) applyTheme(event.matches ? 'dark' : 'light', 'system');
+          });
+          window.addEventListener('rokko:themechange', (event) => {
+            const detail = event.detail || {};
+            if (detail.theme !== 'light' && detail.theme !== 'dark') return;
+            if (detail.source !== 'system' && detail.source !== 'initial') manualTheme = detail.theme;
+            if (currentTheme() !== detail.theme) applyTheme(detail.theme, 'sync', false);
+            else updateThemeColor(detail.theme);
+          });
+        })();
+      </script>
+    </SiteHead>
     <slot name="head" />
   </head>
   <body>

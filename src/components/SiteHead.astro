@@ -1,0 +1,59 @@
+---
+// Shared <head> tags for every layout: title, description, canonical, icons, social cards,
+// WebSite JSON-LD and the ad tags. Anything a layout needs right after the theme-color tag
+// (BaseLayout's theme script) goes in the default slot.
+import Tags from './Tags.astro';
+import { site } from '../config/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+  image?: string;
+  themeColor?: string;
+  viewport?: string;
+}
+
+const {
+  title = site.defaultTitle,
+  description = site.defaultDescription,
+  noindex = false,
+  image = '/assets/og-default.png',
+  themeColor = '#f2f0e9',
+  viewport = 'width=device-width',
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.origin);
+const socialImage = new URL(image, site.origin);
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: site.name,
+  url: site.origin,
+  description: site.defaultDescription,
+};
+---
+
+<meta charset="UTF-8" />
+<meta name="viewport" content={viewport} />
+<meta id="theme-color" name="theme-color" content={themeColor} />
+<slot />
+<title>{title}</title>
+<meta name="description" content={description} />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+<link rel="canonical" href={canonical} />
+<link rel="icon" href="/brand/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/brand/favicon-32.png" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon-180.png" />
+<link rel="manifest" href="/brand/site.webmanifest" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Rokko" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={socialImage} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={socialImage} />
+<script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+<Tags />

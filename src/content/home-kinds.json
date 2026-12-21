@@ -1,0 +1,328 @@
+{
+  "about": "The six business types of the homepage \"I run a ...\" picker. index.astro renders every type from this file (button, article, carved word, owner, three sample slips, \"More for\" link, You sign spot and the screen-reader line); only the default one shows until a visitor picks another. Sizes in \"V\" are multiples of --u (1% of the window width, capped at 15.6 px); owners share one height (--tall in home.css) times heightScale. tags and papers give each slip its line, icon and colours. Art files live in public/assets/home/.",
+  "tags": {
+    "waits": {
+      "text": "Waits for your yes",
+      "icon": "#hand"
+    },
+    "goes": {
+      "text": "Rokko goes ahead",
+      "icon": "#tick"
+    }
+  },
+  "papers": {
+    "amber": {
+      "background": "#FFB547",
+      "text": "#141A33",
+      "icon": "#141A33"
+    },
+    "navy": {
+      "background": "#0F1640",
+      "text": "#FBF8F2",
+      "icon": "#FFB547"
+    }
+  },
+  "defaultKey": "salon",
+  "kinds": [
+    {
+      "key": "salon",
+      "label": "Salon",
+      "article": "a",
+      "word": {
+        "text": "salon.",
+        "art": "cut-salon.svg",
+        "width": 2675,
+        "height": 755,
+        "widthInV": {
+          "desktop": 79.6,
+          "phone": 70
+        }
+      },
+      "owner": {
+        "art": "d2-owner-salon.webp",
+        "width": 303,
+        "height": 874,
+        "heightScale": 1,
+        "leftInV": {
+          "desktop": 78.4,
+          "phone": 70.4
+        }
+      },
+      "youSign": {
+        "left": "8.6%",
+        "bottom": "82.5%",
+        "phoneStreetPan": "0vw"
+      },
+      "slips": [
+        {
+          "text": "Move the 2 o’clock color to Thursday.",
+          "tag": "waits",
+          "paper": "amber"
+        },
+        {
+          "text": "Write down what the new caller wants done.",
+          "tag": "goes",
+          "paper": "navy"
+        },
+        {
+          "text": "Send the bride a reply about Saturday.",
+          "tag": "waits",
+          "paper": "amber"
+        }
+      ],
+      "more": null,
+      "summary": "Salon: three sample jobs, two wait for your yes."
+    },
+    {
+      "key": "food",
+      "label": "Restaurant",
+      "article": "a",
+      "word": {
+        "text": "restaurant.",
+        "art": "cut-restaurant.svg",
+        "width": 5012,
+        "height": 670,
+        "widthInV": {
+          "desktop": 76.6,
+          "phone": 65
+        }
+      },
+      "owner": {
+        "art": "d2-owner-cook.webp",
+        "width": 415,
+        "height": 822,
+        "heightScale": 0.941,
+        "leftInV": {
+          "desktop": 74,
+          "phone": 62
+        }
+      },
+      "youSign": {
+        "left": "24.5%",
+        "bottom": "82%",
+        "phoneStreetPan": "-1vw"
+      },
+      "slips": [
+        {
+          "text": "Take a message about the table for twelve.",
+          "tag": "goes",
+          "paper": "navy"
+        },
+        {
+          "text": "Tell the fish supplier Friday’s order changed.",
+          "tag": "waits",
+          "paper": "amber"
+        },
+        {
+          "text": "File the fridge repair slip.",
+          "tag": "goes",
+          "paper": "navy"
+        }
+      ],
+      "more": null,
+      "summary": "Restaurant: three sample jobs, one waits for your yes."
+    },
+    {
+      "key": "crew",
+      "label": "Contracting crew",
+      "article": "a",
+      "word": {
+        "text": "contracting crew.",
+        "art": "cut-crew.svg",
+        "width": 5211,
+        "height": 1615,
+        "widthInV": {
+          "desktop": 75,
+          "phone": 67
+        }
+      },
+      "owner": {
+        "art": "d2-owner-contractor.webp",
+        "width": 355,
+        "height": 811,
+        "heightScale": 0.928,
+        "leftInV": {
+          "desktop": 72.6,
+          "phone": 66.6
+        }
+      },
+      "youSign": {
+        "left": "39.5%",
+        "bottom": "45%",
+        "phoneStreetPan": "-32vw"
+      },
+      "slips": [
+        {
+          "text": "Send the Oak Street deck proposal.",
+          "tag": "waits",
+          "paper": "amber"
+        },
+        {
+          "text": "File this morning’s photos under the right job.",
+          "tag": "goes",
+          "paper": "navy"
+        },
+        {
+          "text": "Rain on Friday. Move the crew to Monday.",
+          "tag": "waits",
+          "paper": "amber"
+        }
+      ],
+      "more": {
+        "href": "/use-cases/",
+        "text": "More for contractors"
+      },
+      "summary": "Contracting crew: three sample jobs, two wait for your yes."
+    },
+    {
+      "key": "prop",
+      "label": "Property office",
+      "article": "a",
+      "word": {
+        "text": "property office.",
+        "art": "cut-property.svg",
+        "width": 4002,
+        "height": 1569,
+        "widthInV": {
+          "desktop": 65,
+          "phone": 63
+        }
+      },
+      "owner": {
+        "art": "d2-owner-property.webp",
+        "width": 392,
+        "height": 810,
+        "heightScale": 0.927,
+        "leftInV": {
+          "desktop": 62.6,
+          "phone": 63.6
+        }
+      },
+      "youSign": {
+        "left": "69%",
+        "bottom": "88%",
+        "phoneStreetPan": "-92vw"
+      },
+      "slips": [
+        {
+          "text": "Book the plumber for the drip in 4B.",
+          "tag": "waits",
+          "paper": "amber"
+        },
+        {
+          "text": "File the new photos under unit 12.",
+          "tag": "goes",
+          "paper": "navy"
+        },
+        {
+          "text": "Draft the invoice for the hallway repair.",
+          "tag": "waits",
+          "paper": "amber"
+        }
+      ],
+      "more": null,
+      "summary": "Property office: three sample jobs, two wait for your yes."
+    },
+    {
+      "key": "venue",
+      "label": "Venue",
+      "article": "a",
+      "word": {
+        "text": "venue.",
+        "art": "cut-venue.svg",
+        "width": 2908,
+        "height": 528,
+        "widthInV": {
+          "desktop": 78.6,
+          "phone": 70
+        }
+      },
+      "owner": {
+        "art": "d2-owner-host.webp",
+        "width": 322,
+        "height": 789,
+        "heightScale": 0.903,
+        "leftInV": {
+          "desktop": 78.4,
+          "phone": 70.4
+        }
+      },
+      "youSign": {
+        "left": "88%",
+        "bottom": "88%",
+        "phoneStreetPan": "-106vw"
+      },
+      "slips": [
+        {
+          "text": "Send the couple a reply about June.",
+          "tag": "waits",
+          "paper": "amber"
+        },
+        {
+          "text": "Book the tour for Tuesday at 4.",
+          "tag": "waits",
+          "paper": "amber"
+        },
+        {
+          "text": "Put the floor plan in the right event file.",
+          "tag": "goes",
+          "paper": "navy"
+        }
+      ],
+      "more": null,
+      "summary": "Venue: three sample jobs, two wait for your yes."
+    },
+    {
+      "key": "insp",
+      "label": "Inspection business",
+      "article": "an",
+      "word": {
+        "text": "inspection business.",
+        "art": "cut-inspection.svg",
+        "width": 4626,
+        "height": 1698,
+        "widthInV": {
+          "desktop": 69,
+          "phone": 56
+        }
+      },
+      "owner": {
+        "art": "d2-owner-inspector.webp",
+        "width": 490,
+        "height": 810,
+        "heightScale": 0.927,
+        "leftInV": {
+          "desktop": 66,
+          "phone": 56
+        }
+      },
+      "youSign": {
+        "left": "54.4%",
+        "bottom": "82.5%",
+        "phoneStreetPan": "-62vw"
+      },
+      "slips": [
+        {
+          "text": "Move the Elm Street inspection to Thursday.",
+          "tag": "waits",
+          "paper": "amber"
+        },
+        {
+          "text": "Send the buyer’s agent the link to the attic report.",
+          "tag": "waits",
+          "paper": "amber"
+        },
+        {
+          "text": "Send a nudge to the agent who went quiet.",
+          "tag": "waits",
+          "paper": "amber"
+        }
+      ],
+      "more": {
+        "href": "/for/home-inspectors/",
+        "text": "More for home inspectors"
+      },
+      "summary": "Inspection business: three sample jobs, all three wait for your yes."
+    }
+  ]
+}
