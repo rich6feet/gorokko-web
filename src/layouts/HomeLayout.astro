@@ -1,0 +1,137 @@
+---
+// Layout for the new-look pages (homepage and /demo/). It shares the head tags, ad tags and
+// ad attribution with BaseLayout, but not global.css, the theme switch or the scroll reveal:
+// those clash with this design.
+import '../styles/home.css';
+import SiteHead from '../components/SiteHead.astro';
+import Attribution from '../components/Attribution.astro';
+import HomeDefs from '../components/home/HomeDefs.astro';
+import HomeHeader from '../components/home/HomeHeader.astro';
+import HomeFooter from '../components/home/HomeFooter.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  onHome?: boolean;
+}
+
+const { title, description, image, onHome = false } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <SiteHead title={title} description={description} image={image} themeColor="#2B4BFF" viewport="width=device-width, initial-scale=1" />
+    <link rel="preload" href="/fonts/nunito-latin-700-900.v1.woff2" as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
+  </head>
+  <body>
+    <div class="root" style="font-family: Nunito, 'Trebuchet MS', sans-serif; color:#141A33; background-color:#FBF8F2; position:relative; overflow-x:clip;">
+      <HomeDefs />
+      <a class="skip" href="#main-content">Skip to content</a>
+      <HomeHeader onHome={onHome} />
+      <main id="main-content" tabindex="-1">
+        <slot />
+      </main>
+      <HomeFooter />
+    </div>
+    <Attribution />
+    <script>
+      // One script for the new-look pages: the phone menu, the stamp demo and the "I run a" picker.
+      // Every part checks that its markup is on the page, so /demo/ only runs the menu.
+      // Without JavaScript the pages read correctly in their starting state.
+
+      const replay = (el: Element, cls: string) => {
+        el.classList.remove(cls);
+        void el.getBoundingClientRect();
+        el.classList.add(cls);
+      };
+
+      // Phone menu: a native <details>. Close it on Escape (focus back to "Menu"),
+      // on a tap outside it, and when one of its in-page links is tapped.
+      const menu = document.querySelector<HTMLDetailsElement>('details.menu');
+      if (menu) {
+        document.addEventListener('keydown', (event) => {
+          if (event.key !== 'Escape' || !menu.open) return;
+          menu.open = false;
+          menu.querySelector('summary')?.focus();
+        });
+        document.addEventListener('click', (event) => {
+          if (!menu.open) return;
+          const target = event.target instanceof Element ? event.target : null;
+          if (!target || !menu.contains(target) || target.closest('a[href^="#"]')) menu.open = false;
+        });
+      }
+
+      // Stamp demo: ready -> held ("Not yet") or sent ("Yes, go ahead", or a tap on the stamp).
+      const stamp = document.querySelector<HTMLElement>('[data-stamp]');
+      if (stamp) {
+        let step: 'ready' | 'held' | 'sent' = 'ready';
+        const face = stamp.querySelector('.face');
+        const sheet = stamp.querySelector('.sheet');
+        const hand = stamp.querySelector('.hand');
+        const state = stamp.querySelector<HTMLElement>('.state');
+        const act = stamp.querySelector<HTMLButtonElement>('[data-act]');
+        const nay = stamp.querySelector<HTMLButtonElement>('[data-nay]');
+        const tap = stamp.querySelector('.tap');
+
+        const render = () => {
+          const sent = step === 'sent';
+          const held = step === 'held';
+          stamp.querySelectorAll<HTMLElement>('[data-show]').forEach((el) => {
+            const when = el.dataset.show;
+            el.hidden = !(when === 'open' ? !sent : when === step);
+          });
+          if (state) {
+            const text = state.dataset[step];
+            if (text && state.textContent !== text) state.textContent = text;
+            state.classList.toggle('late', sent);
+          }
+          sheet?.classList.toggle('thump', sent);
+          if (hand) hand.className = sent ? 'hand up' : held ? 'hand back' : 'hand';
+          if (act) {
+            act.className = sent ? 'redo' : 'btn btn-yes';
+            act.style.backgroundColor = sent ? 'transparent' : '#2B4BFF';
+            act.style.color = sent ? '#141A33' : '#FFFFFF';
+          }
+          if (nay) {
+            nay.className = held ? 'redo' : 'btn btn-not';
+            nay.style.backgroundColor = held ? 'transparent' : '#FBF8F2';
+          }
+          if (face) replay(face, 'pop');
+        };
+
+        act?.addEventListener('click', () => { step = step === 'sent' ? 'ready' : 'sent'; render(); });
+        nay?.addEventListener('click', () => { step = step === 'held' ? 'ready' : 'held'; render(); });
+        tap?.addEventListener('click', () => { step = 'sent'; render(); });
+      }
+
+      // "I run a" picker: every business type is in the HTML; show the picked one.
+      const who = document.querySelector<HTMLElement>('#who');
+      if (who) {
+        const picks = who.querySelectorAll<HTMLButtonElement>('.pick[data-key]');
+        const you = who.querySelector<SVGElement>('.you');
+        const street = who.querySelector<HTMLElement>('.street');
+        const summary = who.querySelector<HTMLElement>('[data-summary]');
+        picks.forEach((button) => {
+          button.addEventListener('click', () => {
+            const key = button.dataset.key;
+            picks.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+            who.querySelectorAll<HTMLElement>('[data-kind]').forEach((el) => { el.hidden = el.dataset.kind !== key; });
+            if (you) {
+              you.style.left = button.dataset.youLeft ?? '';
+              you.style.bottom = button.dataset.youBottom ?? '';
+              you.style.animation = 'none';
+              void you.getBoundingClientRect();
+              you.style.animation = '';
+            }
+            street?.style.setProperty('--pan', button.dataset.pan ?? '0vw');
+            // Update the live line in place so screen readers announce it.
+            if (summary && button.dataset.sr) summary.textContent = button.dataset.sr;
+          });
+        });
+      }
+    </script>
+  </body>
+</html>
