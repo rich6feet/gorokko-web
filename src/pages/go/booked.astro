@@ -1,35 +1,30 @@
 ---
-// Thank-you page after a discovery-call booking. Also a clean URL-based conversion target
-// if the GHL calendar is set to redirect here. noindex.
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHero from '../../components/PageHero.astro';
+// Thank-you page after a discovery-call booking: the GHL calendar redirects here, and it is a
+// clean URL-based conversion target. noindex.
+import HomeLayout from '../../layouts/HomeLayout.astro';
+import PageTop from '../../components/page/PageTop.astro';
+import Band from '../../components/page/Band.astro';
 ---
 
-<BaseLayout
+<HomeLayout
   title="You’re booked · GoRokko"
   description="Your GoRokko discovery call is booked. Here’s what happens next."
   noindex
   chrome="minimal"
   ctaHref="/"
-  ctaLabel="Visit gorokko.com"
+  ctaLabel="Homepage"
 >
-  <PageHero
-    eyebrow="You’re booked"
-    title="See you on the call."
-    deck="Your calendar invite is on its way by email. Use the link in it if you need to change the time."
-    tone="moss"
+  <PageTop
+    title="You’re booked. See you on the call."
+    lede="Your calendar invite is on its way by email. Use the link in it if you need to change the time."
+    pose="done"
+    alt="Rokko smiling with his eyes closed"
   />
 
-  <section class="section booked-next">
-    <div class="container--content">
-      <p class="eyebrow">Before we talk</p>
-      <h2>Bring one thing that slips.</h2>
-      <p class="deck">A missed call, a late follow-up, a job that got lost between the office and the crew. Pick the one that happens most often in your week. That’s where we’ll start.</p>
+  <Band tone="amber" edge={8}>
+    <div class="duo">
+      <h2 class="h-band">Bring one thing that slips.</h2>
+      <p class="say">A missed call, a late follow-up, a job that got lost between the office and the crew. Pick the one that happens most often in your week. That’s where we’ll start.</p>
     </div>
-  </section>
-</BaseLayout>
-
-<style>
-  .booked-next h2 { max-width: 16ch; }
-  .booked-next .deck { max-width: 40rem; }
-</style>
+  </Band>
+</HomeLayout>

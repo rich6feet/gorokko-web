@@ -1,0 +1,30 @@
+---
+// /privacy/, /terms/ and /sms-terms/. The policies themselves live on serviceosllc.com (they name
+// GoRokko), so there is one copy to keep right. These pages only point there. noindex.
+import HomeLayout from '../../layouts/HomeLayout.astro';
+import PageTop from './PageTop.astro';
+import { funnelLegalLinks } from '../../config/site';
+
+interface Props {
+  name: string;
+  title: string;
+  metaTitle: string;
+  lede: string;
+  button: string;
+}
+
+const { name, title, metaTitle, lede, button } = Astro.props;
+const policies = funnelLegalLinks ?? [];
+const current = policies.find((item) => item.label === name);
+if (!current) throw new Error(`No policy link named "${name}" in src/config/site.ts`);
+const others = policies.filter((item) => item !== current);
+---
+
+<HomeLayout title={metaTitle} description={lede} noindex themeColor="#0F1640">
+  <PageTop title={title} lede={lede} tone="navy" pose="mood">
+    <p class="top-row">
+      <a class="btn btn-amber" href={current.href}>{button}</a>
+      {others.map((item) => <a href={item.href}>{item.label}</a>)}
+    </p>
+  </PageTop>
+</HomeLayout>

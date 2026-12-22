@@ -1,5 +1,6 @@
 ---
 import HomeLayout from '../layouts/HomeLayout.astro';
+import PageTop from '../components/page/PageTop.astro';
 import { site } from '../config/site';
 
 const bring = [
@@ -14,23 +15,19 @@ const bring = [
   title="See a Rokko demo"
   description="Tell us a bit about your business. We’ll set up a 20-minute demo of Rokko built around your real work."
 >
-  <section class="dark" style="background-color:#2B4BFF; color:#FFFFFF; padding-top:var(--bar);">
-    <svg class="ink" aria-hidden="true" style="opacity:0.5;"><rect width="100%" height="100%" fill="url(#pale)" /></svg>
-    <div class="demo-hero">
-      <div>
-        <h1 class="demo-title">See Rokko with one of your&nbsp;jobs.</h1>
-        <p class="demo-lede">Tell us a bit about your business. We’ll set up a 20-minute demo built around your real work.</p>
-      </div>
-      <img class="demo-rokko" src="/assets/home/d2-mood-m.webp" srcset="/assets/home/d2-mood-m.webp 300w, /assets/home/d2-mood.webp 460w" sizes="(max-width:700px) 34vw, 230px" alt="Rokko standing and smiling" width="460" height="554">
-    </div>
-  </section>
+  <PageTop
+    title={'See Rokko with one of your\xa0jobs.'}
+    lede="Tell us a bit about your business. We’ll set up a 20-minute demo built around your real work."
+    pose="mood"
+    alt="Rokko standing and smiling"
+  />
 
   <section class="demo-body" style="background-color:#FBF8F2;">
     <svg class="edge" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><use href="#edge-2" fill="#FBF8F2" /></svg>
     <svg class="ink" aria-hidden="true" style="opacity:0.22;"><rect width="100%" height="100%" fill="url(#dusk)" /></svg>
     <div class="demo-grid">
       <div class="demo-form">
-        <div class="demo-form-shell">
+        <div class="ghl-shell">
           <iframe
             data-ghl-embed
             data-src={site.bookingUrl}
@@ -51,7 +48,7 @@ const bring = [
             height="759"
             loading="eager"
           ></iframe>
-          <noscript><p style="padding:2rem;margin:0"><a href={site.bookingUrl}>Open the demo request form</a></p></noscript>
+          <noscript><p><a href={site.bookingUrl}>Open the demo request form</a></p></noscript>
         </div>
         <p class="demo-fallback">Form not loading? <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer">Open it in a new tab</a>.</p>
         <script is:inline defer src="https://links.serviceosllc.com/js/form_embed.js"></script>
@@ -70,14 +67,8 @@ const bring = [
 </HomeLayout>
 
 <style>
-  .demo-hero { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: clamp(28px, 4vw, 64px) var(--g) clamp(64px, 6vw, 96px); }
-  .demo-title { margin: 0; max-width: 13em; font-size: clamp(44px, 6.4vw, 100px); line-height: 0.98; font-weight: 900; letter-spacing: -0.025em; transform: rotate(-1.2deg); transform-origin: 0 100%; text-wrap: balance; }
-  .demo-lede { margin: clamp(18px, 2vw, 30px) 0 0; max-width: 30em; font-size: clamp(20px, 1.72vw, 26.8px); line-height: 1.32; font-weight: 700; text-wrap: pretty; }
-  .demo-rokko { flex: none; width: clamp(150px, 16vw, 230px); height: auto; margin-bottom: calc(-1 * clamp(40px, 4vw, 64px)); position: relative; z-index: 3; }
   .demo-body { padding: clamp(36px, 3.6vw, 56px) var(--g) clamp(64px, 6vw, 96px); z-index: 2; }
   .demo-grid { position: relative; display: grid; gap: clamp(32px, 5vw, 72px); align-items: start; }
-  .demo-form-shell { overflow: hidden; background: #FFFFFF; box-shadow: 8px 8px 0 #0F1640; }
-  .demo-form-shell iframe { display: block; width: 100%; border: 0; }
   .demo-fallback { margin: 18px 0 0; font-size: 17px; line-height: 1.35; font-weight: 700; color: #3B4363; }
   .demo-fallback a, .demo-book a { color: #2B4BFF; font-weight: 900; text-underline-offset: 4px; }
   .demo-book { margin: 0; font-size: clamp(20px, 1.6vw, 25px); line-height: 1.3; font-weight: 800; }
@@ -89,8 +80,4 @@ const bring = [
   .demo-list h3 { margin: 0; font-size: clamp(21px, 1.7vw, 26px); line-height: 1.15; font-weight: 900; }
   .demo-list p { margin: 0.3em 0 0; font-size: 18px; line-height: 1.35; font-weight: 700; color: #3B4363; }
   @media (min-width: 900px) { .demo-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); } }
-  @media (max-width: 700px) {
-    .demo-hero { align-items: flex-start; flex-direction: column; padding-top: max(18px, 5vw); }
-    .demo-rokko { align-self: flex-end; width: 34vw; margin-top: -8px; }
-  }
 </style>

@@ -1,11 +1,10 @@
 ---
-import GatedPage from '../components/GatedPage.astro';
+import PolicyPage from '../components/page/PolicyPage.astro';
 ---
-<GatedPage
-  eyebrow="Privacy"
-  title="Our privacy policy is still with legal."
-  metaTitle="Rokko privacy policy — Legal review in progress"
-  deck="We won’t pass off a copied template as a real promise about your data."
-  reason="The company name, data we collect, how we use it, how long we keep it, and who to contact still need legal approval."
-  needed={['Legal company name and address', 'What data we collect and why', 'How long we keep it and how we delete it', 'Other companies that may handle it', 'Privacy contact and start date']}
+<PolicyPage
+  name="Privacy policy"
+  title="Our privacy policy."
+  metaTitle="Rokko privacy policy"
+  lede="Rokko is made by ServiceOS LLC. The ServiceOS privacy policy covers this website and Rokko."
+  button="Read the policy"
 />

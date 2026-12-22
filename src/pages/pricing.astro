@@ -1,11 +1,26 @@
 ---
-import GatedPage from '../components/GatedPage.astro';
+// Prices are not approved for publishing (site.pricingApproved). noindex until they are.
+import HomeLayout from '../layouts/HomeLayout.astro';
+import PageTop from '../components/page/PageTop.astro';
+import { site } from '../config/site';
 ---
-<GatedPage
-  eyebrow="Pricing"
-  title="We don’t have a public price list yet."
-  metaTitle="Rokko pricing — Details coming later"
-  deck="We’re still working out plans, setup costs, limits, and contract terms. We won’t post made-up prices just to fill this page."
-  reason="The final prices and buying terms have not been approved."
-  needed={['Final price and currency', 'Any setup cost', 'What each plan includes', 'Contract length and cancellation rules', 'How to talk with sales']}
-/>
+
+<HomeLayout
+  title="Rokko pricing"
+  description="We don’t have a public price list yet. We go through what Rokko would cost you on a call."
+  noindex
+  themeColor="#0F1640"
+>
+  <PageTop
+    title="We don’t have a public price list yet."
+    lede="It depends on your setup and how much your team uses it. We walk through it on a call instead of guessing at a number on a web page."
+    tone="navy"
+    pose="think"
+    alt="Rokko thinking it over"
+  >
+    <p class="top-row">
+      <a class="btn btn-amber" href={site.demoPath}>Show me Rokko</a>
+      <a href={site.calendarPath}>Book a call</a>
+    </p>
+  </PageTop>
+</HomeLayout>

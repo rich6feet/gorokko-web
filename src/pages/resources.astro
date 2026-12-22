@@ -1,74 +1,74 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
-import FinalCta from '../components/FinalCta.astro';
+import HomeLayout from '../layouts/HomeLayout.astro';
+import PageTop from '../components/page/PageTop.astro';
+import Band from '../components/page/Band.astro';
+import Goodbye from '../components/page/Goodbye.astro';
+import { artUrl } from '../components/page/art';
 
 const guides = [
-  { number: '01', title: 'Pick one question', body: 'Start with a question you already ask every day. Write down what a useful answer must show.' },
-  { number: '02', title: 'Decide who says yes', body: 'Choose what Rokko may prepare, what a person must approve, and when your team needs to step in.' },
-  { number: '03', title: 'Know what good looks like', body: 'Pick a result your team can check. Skip big numbers that do not explain what really changed.' },
+  { title: 'Pick one question', body: 'Start with a question you already ask every day. Write down what a useful answer must show.' },
+  { title: 'Decide who says yes', body: 'Choose what Rokko may prepare, what a person must approve, and when your team needs to step in.' },
+  { title: 'Know what good looks like', body: 'Pick a result your team can check. Skip big numbers that do not explain what really changed.' },
+];
+
+const lines = [
+  { word: 'Question', ask: 'What do you need to know or decide?' },
+  { word: 'Details', ask: 'Which job record, note, or schedule has the answer?' },
+  { word: 'Next step', ask: 'What should Rokko get ready for you?' },
+  { word: 'Approval', ask: 'Who says yes, and when should the crew step in?' },
+  { word: 'Result', ask: 'How will you know the work is done right?' },
 ];
 ---
 
-<BaseLayout
-  title="Rokko guides — Start with one problem worth fixing"
-  description="Three plain steps for choosing where Rokko may help your home-service team first."
+<HomeLayout
+  title="Rokko guides: start with one problem worth fixing"
+  description="Three plain steps for choosing where Rokko should help your team first."
 >
-  <PageHero
-    eyebrow="Guides"
+  <PageTop
     title="Start with the headache your team already knows."
-    deck="These quick notes help you pick one useful place to try Rokko and set clear rules before the first test."
+    lede="These quick notes help you pick one useful place to try Rokko and set clear rules before the first test."
+    pose="think"
+    alt="Rokko thinking it over"
   />
 
-  <section class="section resource-list">
-    <div class="container--content">
-      <div class="resource-list__heading">
-        <p class="eyebrow">Three things to settle first</p>
-        <p class="deck">Keep it simple. Pick the question. Pick who makes the call. Pick the result you can check.</p>
-      </div>
-      <div class="grid-3">
-        {guides.map((guide) => (
-          <article class="numbered-card">
-            <span class="numbered-card__number">{guide.number}</span>
-            <h2>{guide.title}</h2>
-            <p>{guide.body}</p>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
+  <Band tone="amber" edge={8}>
+    <h2 class="h-band">Settle three things first.</h2>
+    <ol class="steps">
+      {guides.map((guide, index) => (
+        <li>
+          <img class="num" src={artUrl(`cut-d2-n${index + 1}.svg`)} alt="" width="520" height="720" />
+          <div><h3 class="card-title">{guide.title}</h3><p class="card-body">{guide.body}</p></div>
+        </li>
+      ))}
+    </ol>
+  </Band>
 
-  <section class="section section--dark worksheet">
-    <div class="container--content worksheet__grid">
+  <Band tone="navy" edge={9}>
+    <div class="duo worksheet">
       <div>
-        <p class="eyebrow">Five lines to bring to a demo</p>
-        <h2>Write this down before we talk.</h2>
+        <h2 class="h-band">Write this down before we talk.</h2>
+        <p class="say after">Five lines. That’s enough to build a demo around your own work.</p>
+        <img class="worksheet-arm" src={artUrl('d2-arm-paper-m.webp')} srcset={`${artUrl('d2-arm-paper-m.webp')} 800w, ${artUrl('d2-arm-paper.webp')} 1200w`} sizes="(min-width:1560px) 620px, 40vw" alt="" width="1200" height="804" loading="lazy" />
       </div>
-      <ol>
-        <li><span>Question</span><p>What do you need to know or decide?</p></li>
-        <li><span>Details</span><p>Which job record, note, or schedule has the answer?</p></li>
-        <li><span>Next step</span><p>What should Rokko get ready for you?</p></li>
-        <li><span>Approval</span><p>Who says yes, and when should the crew step in?</p></li>
-        <li><span>Result</span><p>How will you know the work is done right?</p></li>
-      </ol>
+      <div class="sheet-paper torn-4">
+        <dl>
+          {lines.map((line) => <div><dt>{line.word}</dt><dd>{line.ask}</dd></div>)}
+        </dl>
+      </div>
     </div>
-  </section>
+  </Band>
 
-  <FinalCta title="Bring the five lines. We’ll build the demo around them." />
-</BaseLayout>
+  <Goodbye title="Bring the five lines." body="We’ll build the demo around them." />
+</HomeLayout>
 
 <style>
-  .resource-list__heading { display: grid; gap: 1rem; margin-bottom: clamp(3rem, 6vw, 6rem); }
-  .resource-list .numbered-card { min-height: 23rem; }
-  .resource-list h2 { font-size: clamp(1.6rem, 2.6vw, 2.5rem); }
-  .worksheet__grid { display: grid; gap: clamp(3rem, 8vw, 8rem); }
-  .worksheet h2 { max-width: 11ch; }
-  .worksheet ol { margin: 0; padding: 0; border-top: 1px solid rgb(252 251 247 / 0.2); list-style: none; }
-  .worksheet li { display: grid; grid-template-columns: 6rem 1fr; gap: 1rem; padding-block: 1.25rem; border-bottom: 1px solid rgb(252 251 247 / 0.2); }
-  .worksheet span { color: var(--grk-success); font-family: var(--grk-font-mono); font-size: 0.7rem; text-transform: uppercase; }
-  .worksheet p { margin: 0; color: rgb(252 251 247 / 0.7); }
-  @media (min-width: 48rem) {
-    .resource-list__heading { grid-template-columns: 1fr 1fr; align-items: end; }
-    .worksheet__grid { grid-template-columns: 0.85fr 1.15fr; }
+  .worksheet-arm { display: none; }
+  @media (min-width: 900px) {
+    .worksheet-arm { display: block; width: calc(var(--v) * 38); height: auto; margin: clamp(18px, 2.4vw, 40px) 0 0 calc(-1 * var(--g) - 4px); }
   }
+  .sheet-paper { background-color: #FBF8F2; color: #141A33; padding: clamp(28px, 3vw, 48px) clamp(24px, 3vw, 48px) clamp(34px, 3.6vw, 56px); transform: rotate(0.8deg); }
+  .sheet-paper dl { margin: 0; }
+  .sheet-paper dl > div { padding: 14px 0 clamp(20px, 2.2vw, 34px); border-bottom: 3px solid #141A33; }
+  .sheet-paper dt { color: #2B4BFF; font-size: clamp(24px, 2vw, 31px); line-height: 1.1; font-weight: 900; letter-spacing: -0.015em; }
+  .sheet-paper dd { margin: 0.2em 0 0; font-size: clamp(18px, 1.35vw, 21px); line-height: 1.35; font-weight: 700; }
 </style>

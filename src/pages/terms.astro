@@ -1,11 +1,10 @@
 ---
-import GatedPage from '../components/GatedPage.astro';
+import PolicyPage from '../components/page/PolicyPage.astro';
 ---
-<GatedPage
-  eyebrow="Terms"
-  title="Our service terms are still with legal."
-  metaTitle="Rokko terms — Legal review in progress"
-  deck="We won’t post a copied contract and pretend it is ready for you to agree to."
-  reason="The legal company, service promise, limits, allowed use, and dispute terms still need approval."
-  needed={['Legal company name', 'Which state’s law applies', 'What the website and service include', 'What users may and may not do', 'Warranty, liability, and dispute rules']}
+<PolicyPage
+  name="Terms of service"
+  title="Our terms of service."
+  metaTitle="Rokko terms of service"
+  lede="Rokko is made by ServiceOS LLC. The ServiceOS terms cover this website and Rokko."
+  button="Read the terms"
 />

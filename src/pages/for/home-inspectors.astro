@@ -1,7 +1,9 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHero from '../../components/PageHero.astro';
-import FinalCta from '../../components/FinalCta.astro';
+import HomeLayout from '../../layouts/HomeLayout.astro';
+import PageTop from '../../components/page/PageTop.astro';
+import Band from '../../components/page/Band.astro';
+import Questions from '../../components/page/Questions.astro';
+import Goodbye from '../../components/page/Goodbye.astro';
 
 // Copy rules for this page (see README "Content approval gates"):
 // - No report-software names presented as tested integrations.
@@ -18,192 +20,117 @@ const jobPath = [
   { label: 'Renew', body: 'Insurance forms age out. Rokko reminds the client before a 4-point or wind mitigation goes stale, so the next job comes to you.' },
 ];
 
+const kinds = [
+  {
+    name: 'Buyer’s home inspection',
+    line: 'The full walk-through before closing.',
+    points: [
+      'Agent and buyer both get the booking, the confirmation, and the report.',
+      'Closing date and inspection contingency deadline sit on the job.',
+      'Findings that need a repair turn into a re-inspection booking, not a lost thread.',
+      'Agents get one simple request link they can send to every client.',
+    ],
+  },
+  {
+    name: 'Insurance inspection',
+    line: '4-point, wind mitigation, roof condition.',
+    points: [
+      'Carrier and policy or application number are captured at booking.',
+      'Bundle the forms into one visit so nobody drives out twice.',
+      'Property details from the last visit stay on file for next time.',
+      'Renewal reminders go out before a form ages out, so the repeat job comes back to you.',
+    ],
+  },
+];
+
+const limits = [
+  'Findings, photos, and certifications are yours. Rokko only carries the link.',
+  'No referral fees or rewards for agents. A simpler request link and a report copy is the whole program.',
+  'No promises to your client about what a carrier will accept. Rokko sends what you wrote, nothing more.',
+];
+
 const faqs = [
-  { q: 'Does Rokko fill out the 4-point or wind mitigation form?', a: 'No. You inspect, you decide, you sign. Rokko keeps the job moving around the inspection: booking, reminders, agreement, payment, delivery, and renewal. It never writes findings, never picks a pass or fail, and never signs anything.' },
+  { q: 'Does Rokko fill out the wind mitigation or 4-point form?', a: 'No. You inspect, you decide, you sign. Rokko keeps the job moving around the inspection: booking, reminders, agreement, payment, delivery, and renewal. He never writes findings, never picks a pass or fail, and never signs anything.' },
   { q: 'Will it work with my report software?', a: 'Your report software stays where it is. Rokko tracks the job and delivers the link you give it. Before a test starts we confirm which connection, if any, we will set up. We only list connections we have actually tested.' },
   { q: 'Can I reward agents who send me work?', a: 'We don’t build referral rewards, and we’d rather you didn’t ask us to. Agents get a simpler request link and a copy of every report. That is the whole program.' },
-  { q: 'Does it handle buyer’s inspections and insurance inspections?', a: 'Yes. Both run on the same job cycle. A buyer’s inspection adds the agent, the closing date, and a findings follow-up. An insurance inspection adds the carrier, the policy number, and the renewal reminder.' },
+  { q: 'Does he handle buyer’s inspections and insurance inspections?', a: 'Yes. Both run on the same job cycle. A buyer’s inspection adds the agent, the closing date, and a findings follow-up. An insurance inspection adds the carrier, the policy number, and the renewal reminder.' },
 ];
 ---
 
-<BaseLayout
-  image="/assets/og-home-inspectors.png"
-  title="Rokko for home inspectors — Book it, deliver it, get paid"
+<HomeLayout
+  image="/assets/home/og-inspectors.v1.png"
+  title="Rokko for home inspectors: book it, deliver it, get paid"
   description="Rokko handles the requests, reminders, agreements, payment nudges, report delivery, and renewals around a buyer’s inspection or an insurance inspection. You inspect and sign."
 >
-  <PageHero
-    eyebrow="For home inspectors"
+  <PageTop
     title="Spend the day inspecting, not chasing."
-    deck="Rokko handles the requests, reminders, agreement, payment nudges, report delivery, and renewals around every job. The inspection and the signature stay with you."
-    tone="moss"
+    lede="Rokko handles the requests, reminders, agreement, payment nudges, report delivery, and renewals around every job. The inspection and the signature stay with you."
+    pose="inspector"
+    alt="A home inspector with a ladder and flashlight"
   />
 
-  <section class="section operating-question">
-    <div class="container--content operating-question__grid">
-      <div>
-        <p class="eyebrow">The question</p>
-        <blockquote>“Which jobs are booked, paid, inspected, and still waiting on a report?”</blockquote>
-      </div>
-      <div>
-        <p class="deck">A one-person shop can run twenty jobs a week and still lose an afternoon to phone tag, unpaid invoices, and agents asking where the report is. Rokko keeps every job in one list with a clear next step.</p>
-      </div>
-    </div>
-  </section>
+  <Band tone="cream" edge={2}>
+    <h2 class="asked">“Which jobs are booked, paid, inspected, and still waiting on a report?”</h2>
+    <p class="say after">A one-person shop can run twenty jobs a week and still lose an afternoon to phone tag, unpaid invoices, and agents asking where the report is. Rokko keeps every job in one list with a clear next step.</p>
+  </Band>
 
-  <section class="section section--paper coverage">
-    <div class="container--content">
-      <div class="coverage__heading">
-        <div>
-          <p class="eyebrow">What it covers</p>
-          <h2>Two kinds of inspections. One job cycle.</h2>
-        </div>
-        <p class="deck">Same booking, same reminders, same delivery. Each type adds the few details that matter for that job.</p>
-      </div>
-      <div class="grid-2 coverage__grid">
-        <article class="numbered-card">
-          <span class="numbered-card__number">Buyer’s home inspection</span>
-          <h3>The full walk-through before closing.</h3>
-          <ul>
-            <li>Agent and buyer both get the booking, the confirmation, and the report.</li>
-            <li>Closing date and inspection contingency deadline sit on the job.</li>
-            <li>Findings that need a repair turn into a re-inspection booking, not a lost thread.</li>
-            <li>Agents get one simple request link they can send to every client.</li>
+  <Band tone="amber" edge={8}>
+    <h2 class="h-band">Two kinds of inspections. One job cycle.</h2>
+    <p class="say after">Same booking, same reminders, same delivery. Each type adds the few details that matter for that job.</p>
+    <div class="cards cards-2">
+      {kinds.map((kind, index) => (
+        <article class:list={['card', 'card-cream', `torn-${index + 3}`]}>
+          <h3 class="card-title kind-name">{kind.name}</h3>
+          <p class="card-body kind-line">{kind.line}</p>
+          <ul class="checks">
+            {kind.points.map((point) => <li><svg viewBox="0 0 30 30" aria-hidden="true"><use href="#tick" fill="#2B4BFF" /></svg><span>{point}</span></li>)}
           </ul>
         </article>
-        <article class="numbered-card">
-          <span class="numbered-card__number">Insurance inspection</span>
-          <h3>4-point, wind mitigation, roof condition.</h3>
-          <ul>
-            <li>Carrier and policy or application number are captured at booking.</li>
-            <li>Bundle the forms into one visit so nobody drives out twice.</li>
-            <li>Property details from the last visit stay on file for next time.</li>
-            <li>Renewal reminders go out before a form ages out, so the repeat job comes back to you.</li>
-          </ul>
-        </article>
+      ))}
+    </div>
+  </Band>
+
+  <Band tone="navy" edge={9}>
+    <h2 class="h-band">From request to renewal, with you in the middle.</h2>
+    <p class="say after">Every step below is one you already do. Rokko does the sending, the reminding, and the tracking. You do the inspecting.</p>
+    <ol class="path path-6">
+      {jobPath.map((step) => <li><h3>{step.label}</h3><p>{step.body}</p></li>)}
+    </ol>
+  </Band>
+
+  <Band tone="cream" edge={3}>
+    <div class="duo">
+      <div>
+        <h2 class="h-band">You are the licensed inspector. Rokko isn’t.</h2>
+        <p class="say after">Rokko never fills out an inspection form, never decides what passes, and never signs. He drafts the message, keeps the record, and puts the next step in front of you.</p>
+      </div>
+      <ul class="checks limits">
+        {limits.map((limit) => <li><svg viewBox="0 0 30 30" aria-hidden="true"><use href="#hand" fill="#2B4BFF" /></svg><span>{limit}</span></li>)}
+      </ul>
+    </div>
+  </Band>
+
+  <Band tone="amber" edge={5}>
+    <div class="duo">
+      <h2 class="h-band">Keep writing reports where you write them now.</h2>
+      <div>
+        <p class="say">Rokko tracks the job and delivers the report link. He doesn’t replace the tool you inspect with. Before a test starts, we confirm which connection, if any, we’ll set up. We only list connections we’ve tested.</p>
+        <a class="link after" href="/security/">See how we handle your data</a>
       </div>
     </div>
-  </section>
+  </Band>
 
-  <section class="section section--dark workflow">
-    <div class="container--content">
-      <div class="workflow__heading">
-        <div><p class="eyebrow">The job path</p><h2>From request to renewal, with you in the middle.</h2></div>
-        <p class="deck">Every step below is one you already do. Rokko does the sending, the reminding, and the tracking. You do the inspecting.</p>
-      </div>
-      <ol>
-        {jobPath.map((step, index) => (
-          <li><span>0{index + 1}</span><strong>{step.label}</strong><p>{step.body}</p></li>
-        ))}
-      </ol>
-    </div>
-  </section>
+  <Questions title="What inspectors ask first." items={faqs} />
 
-  <section class="section boundary">
-    <div class="container--content boundary__grid">
-      <div>
-        <p class="eyebrow">Where Rokko stops</p>
-        <h2>You are the licensed inspector. Rokko isn’t.</h2>
-      </div>
-      <div>
-        <p class="deck">Rokko never fills out an inspection form, never decides what passes, and never signs. It drafts the message, keeps the record, and puts the next step in front of you.</p>
-        <dl class="signal-list">
-          <div><dt>01</dt><dd>Findings, photos, and certifications are yours. Rokko only carries the link.</dd></div>
-          <div><dt>02</dt><dd>No referral fees or rewards for agents. A simpler request link and a report copy is the whole program.</dd></div>
-          <div><dt>03</dt><dd>No promises to your client about what a carrier will accept. Rokko sends what you wrote, nothing more.</dd></div>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--paper tools">
-    <div class="container--content tools__grid">
-      <div>
-        <p class="eyebrow">Your report software</p>
-        <h2>Keep writing reports where you write them now.</h2>
-      </div>
-      <div>
-        <p class="deck">Rokko tracks the job and delivers the report link. It doesn’t replace the tool you inspect with. Before a test starts, we confirm which connection, if any, we’ll set up. We only list connections we’ve tested.</p>
-        <a class="text-link" href="/security/">See how we handle your data</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section faq">
-    <div class="container--content faq__grid">
-      <div>
-        <p class="eyebrow">Quick answers</p>
-        <h2>What inspectors ask us first.</h2>
-      </div>
-      <div>
-        {faqs.map((item) => (
-          <details>
-            <summary>{item.q}</summary>
-            <p>{item.a}</p>
-          </details>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <FinalCta
-    eyebrow="Try it on your next week"
+  <Goodbye
     title="Bring one week of jobs. We’ll show you the list."
     body="Requests, bookings, unpaid invoices, reports that went out, reports that didn’t. That’s the demo."
   />
-</BaseLayout>
+</HomeLayout>
 
 <style>
-  .operating-question__grid,
-  .workflow__heading,
-  .coverage__heading,
-  .boundary__grid,
-  .tools__grid,
-  .faq__grid { display: grid; gap: clamp(2.5rem, 7vw, 7rem); align-items: end; }
-  .operating-question blockquote { max-width: 18ch; margin: 0; font-family: var(--grk-font-serif); font-size: clamp(2rem, 4.5vw, 4rem); line-height: 1.04; }
-  .coverage__heading { margin-bottom: clamp(3rem, 6vw, 6rem); }
-  .coverage h2 { max-width: 13ch; }
-  .coverage .numbered-card { min-height: 24rem; }
-  .coverage .numbered-card h3 { margin-bottom: 1rem; }
-  .coverage ul { margin: 0; padding-left: 1.1rem; color: var(--grk-text-muted); }
-  .coverage li { margin-bottom: 0.6rem; }
-  .workflow__heading { margin-bottom: clamp(3rem, 6vw, 6rem); }
-  .workflow h2 { max-width: 13ch; }
-  .workflow ol { display: grid; margin: 0; padding: 0; border-top: 1px solid rgb(252 251 247 / 0.2); list-style: none; }
-  .workflow li { display: grid; grid-template-columns: 3rem 1fr; padding-block: 1.5rem; border-bottom: 1px solid rgb(252 251 247 / 0.2); }
-  .workflow li span { color: var(--grk-success); font-family: var(--grk-font-mono); font-size: 0.72rem; }
-  .workflow li p { grid-column: 2; margin: 0.5rem 0 0; color: rgb(252 251 247 / 0.68); }
-  .boundary__grid,
-  .tools__grid { align-items: start; }
-  .boundary h2,
-  .tools h2 { max-width: 12ch; }
-  .signal-list { margin: 1.5rem 0 0; }
-  .signal-list div { display: grid; grid-template-columns: 3rem 1fr; padding-block: 1.1rem; border-bottom: 1px solid var(--grk-border); }
-  .signal-list dt { color: var(--grk-action); font-family: var(--grk-font-mono); font-size: 0.72rem; }
-  .signal-list dd { margin: 0; }
-  .faq h2 { max-width: 12ch; }
-  .faq details { border-top: 1px solid var(--grk-border); }
-  .faq details:last-child { border-bottom: 1px solid var(--grk-border); }
-  .faq summary { position: relative; display: flex; min-height: 4.75rem; align-items: center; padding: 1rem 2.5rem 1rem 0; font-weight: 650; cursor: pointer; list-style: none; }
-  .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::after { position: absolute; right: 0; content: '+'; color: var(--grk-action); font-family: var(--grk-font-mono); font-size: 1.25rem; }
-  .faq details[open] summary::after { content: '−'; }
-  .faq details p { color: var(--grk-text-muted); }
-  @media (min-width: 48rem) {
-    .operating-question__grid { grid-template-columns: 1.15fr 0.85fr; }
-    .coverage__heading { grid-template-columns: 1.35fr 0.65fr; }
-    .workflow__heading { grid-template-columns: 1.1fr 0.9fr; }
-    .workflow ol { grid-template-columns: repeat(3, 1fr); }
-    .workflow li { grid-template-columns: 1fr; min-height: 15rem; padding: 1.5rem; border-right: 1px solid rgb(252 251 247 / 0.2); }
-    .workflow li:nth-child(3n) { border-right: 0; }
-    .workflow li strong { margin-top: 3rem; }
-    .workflow li p { grid-column: 1; }
-    .boundary__grid,
-    .tools__grid { grid-template-columns: 1fr 1fr; }
-    .faq__grid { grid-template-columns: 0.8fr 1.2fr; }
-  }
-  @media (min-width: 68rem) {
-    .workflow ol { grid-template-columns: repeat(6, 1fr); }
-    .workflow li:nth-child(3n) { border-right: 1px solid rgb(252 251 247 / 0.2); }
-    .workflow li:last-child { border-right: 0; }
-  }
+  .kind-name { color: #2B4BFF; font-size: clamp(30px, 3vw, 46px); }
+  .kind-line { margin-top: 0.3em; font-size: clamp(20px, 1.6vw, 25px); font-weight: 900; }
+  .card .checks { margin-top: clamp(20px, 2vw, 30px); }
+  .limits { padding-top: clamp(4px, 0.8vw, 12px); }
 </style>

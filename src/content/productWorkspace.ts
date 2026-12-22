@@ -70,7 +70,7 @@ export const productChannels: WorkspaceChannel[] = [
       {
         id: 'owner-answer',
         author: 'Rokko',
-        role: 'Work assistant',
+        role: 'AI operator',
         avatar: 'R',
         avatarKind: 'rokko',
         presence: 'online',
@@ -130,7 +130,7 @@ export const productChannels: WorkspaceChannel[] = [
       {
         id: 'inbound-2',
         author: 'Rokko',
-        role: 'Work assistant',
+        role: 'AI operator',
         avatar: 'R',
         avatarKind: 'rokko',
         presence: 'online',
@@ -178,7 +178,7 @@ export const productChannels: WorkspaceChannel[] = [
       {
         id: 'schedule-2',
         author: 'Rokko',
-        role: 'Work assistant',
+        role: 'AI operator',
         avatar: 'R',
         avatarKind: 'rokko',
         presence: 'online',
@@ -220,7 +220,7 @@ export const productChannels: WorkspaceChannel[] = [
       {
         id: 'lead-2',
         author: 'Rokko',
-        role: 'Work assistant',
+        role: 'AI operator',
         avatar: 'R',
         avatarKind: 'rokko',
         presence: 'online',
@@ -262,7 +262,7 @@ export const productChannels: WorkspaceChannel[] = [
       {
         id: 'handoff-2',
         author: 'Rokko',
-        role: 'Work assistant',
+        role: 'AI operator',
         avatar: 'R',
         avatarKind: 'rokko',
         presence: 'online',
@@ -300,7 +300,7 @@ export const productChannels: WorkspaceChannel[] = [
       {
         id: 'rokko-dm-2',
         author: 'Rokko',
-        role: 'Work assistant',
+        role: 'AI operator',
         avatar: 'R',
         avatarKind: 'rokko',
         presence: 'online',

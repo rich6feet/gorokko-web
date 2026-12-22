@@ -1,11 +1,10 @@
 ---
-import GatedPage from '../components/GatedPage.astro';
+import PolicyPage from '../components/page/PolicyPage.astro';
 ---
-<GatedPage
-  eyebrow="SMS terms"
-  title="Our text-message terms are not ready yet."
-  metaTitle="Rokko text-message terms — Review in progress"
-  deck="We won’t guess how often messages are sent, how people sign up, or how they stop them."
-  reason="We still need the sender name, sign-up steps, message schedule, help contact, and legal wording."
-  needed={['Sender name and message purpose', 'How people agree and how that record is kept', 'How often messages may arrive and carrier charges', 'How STOP and HELP work', 'Support contact and privacy link']}
+<PolicyPage
+  name="SMS terms"
+  title="Our text-message terms."
+  metaTitle="Rokko text-message terms"
+  lede="Rokko is made by ServiceOS LLC. The ServiceOS SMS terms cover the texts we send you."
+  button="Read the SMS terms"
 />

@@ -17,6 +17,8 @@ const requiredOutputs = [
   'about/index.html',
   'demo/index.html',
   'book/index.html',
+  'for/index.html',
+  'for/home-inspectors/index.html',
   'security/index.html',
   'status/index.html',
   'privacy/index.html',
@@ -32,6 +34,7 @@ const requiredOutputs = [
 const gatedOutputs = new Set([
   'pricing/index.html',
   'security/index.html',
+  'status/index.html',
   'privacy/index.html',
   'terms/index.html',
   'sms-terms/index.html',
@@ -88,7 +91,15 @@ for (const file of htmlFiles) {
   const isNoindex = /<meta name="robots" content="noindex, nofollow">/.test(html);
   if (shouldBeGated !== isNoindex) failures.push(`${rel}: unexpected robots gate state`);
 
-  if (funnelOutputs.has(rel) && html.includes('id="site-navigation"')) failures.push(`${rel}: funnel page must not show site navigation`);
+  const hasNavigation = /<nav[^>]*aria-label="(?:Main|Menu)"/.test(html);
+  if (funnelOutputs.has(rel) && hasNavigation) failures.push(`${rel}: funnel page must not show site navigation`);
+  if (!funnelOutputs.has(rel) && !hasNavigation) failures.push(`${rel}: missing the site navigation`);
+  if ((html.match(/<h1[\s>]/g) || []).length !== 1) failures.push(`${rel}: expected exactly one h1`);
+
+  // The old brand (before 2026-12) and the third-party files it loaded must not come back.
+  for (const old of ['gorokko-03b', 'gorokko-symbol', 'fonts.googleapis.com', 'unpkg.com', 'status.crewvana.io', 'AI assistant']) {
+    if (html.includes(old)) failures.push(`${rel}: old brand or dead reference "${old}"`);
+  }
   if (/<iframe[^>]*\ssrc="https:\/\/links\.serviceosllc\.com/.test(html)) failures.push(`${rel}: GHL iframe must use data-src so attribution is attached`);
 
   const urls = [...html.matchAll(/(?:href|src)="(\/[^"]*)"/g)].map((match) => match[1]);
@@ -193,7 +204,7 @@ const pictureWeight = (html, view) => {
 };
 
 const sitemap = readFileSync(join(root, 'sitemap.xml'), 'utf8');
-for (const gated of ['/pricing/', '/security/', '/privacy/', '/terms/', '/sms-terms/', '/go/discovery/', '/go/booked/']) {
+for (const gated of ['/pricing/', '/security/', '/status/', '/privacy/', '/terms/', '/sms-terms/', '/go/discovery/', '/go/booked/']) {
   if (sitemap.includes(`<loc>https://gorokko.com${gated}</loc>`)) failures.push(`Sitemap exposes gated route: ${gated}`);
 }
 
@@ -204,9 +215,8 @@ if (failures.length) {
 
 const discovery = readFileSync(join(root, 'go/discovery/index.html'), 'utf8');
 
-// Homepage: one h1, the ad attribution script, and the picture budget.
+// Homepage: the ad attribution script and the picture budget.
 const home = readFileSync(join(root, 'index.html'), 'utf8');
-if ((home.match(/<h1[\s>]/g) || []).length !== 1) failures.push('index.html: expected exactly one h1');
 if (!pageScripts(home).includes(ATTRIBUTION_MARKER)) failures.push('index.html: missing the attribution script (utm / click ids for the GHL embeds)');
 for (const view of PICTURE_VIEWS) {
   const { first, whole } = pictureWeight(home, view);

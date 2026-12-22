@@ -1,7 +1,6 @@
 ---
-// Layout for the new-look pages (homepage and /demo/). It shares the head tags, ad tags and
-// ad attribution with BaseLayout, but not global.css, the theme switch or the scroll reveal:
-// those clash with this design.
+// The one layout for every page: head tags, ad tags, ad attribution, header and footer.
+// Pages under /go/ (paid traffic) use chrome="minimal": no site navigation, one header button.
 import '../styles/home.css';
 import SiteHead from '../components/SiteHead.astro';
 import Attribution from '../components/Attribution.astro';
@@ -14,15 +13,31 @@ interface Props {
   description?: string;
   image?: string;
   onHome?: boolean;
+  noindex?: boolean;
+  chrome?: 'full' | 'minimal';
+  ctaHref?: string;
+  ctaLabel?: string;
+  /** Browser bar colour: match the top of the page. */
+  themeColor?: string;
 }
 
-const { title, description, image, onHome = false } = Astro.props;
+const {
+  title,
+  description,
+  image,
+  onHome = false,
+  noindex = false,
+  chrome = 'full',
+  ctaHref,
+  ctaLabel,
+  themeColor = '#2B4BFF',
+} = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <SiteHead title={title} description={description} image={image} themeColor="#2B4BFF" viewport="width=device-width, initial-scale=1" />
+    <SiteHead title={title} description={description} image={image} noindex={noindex} themeColor={themeColor} viewport="width=device-width, initial-scale=1" />
     <link rel="preload" href="/fonts/nunito-latin-700-900.v1.woff2" as="font" type="font/woff2" crossorigin />
     <slot name="head" />
   </head>
@@ -30,16 +45,16 @@ const { title, description, image, onHome = false } = Astro.props;
     <div class="root" style="font-family: Nunito, 'Trebuchet MS', sans-serif; color:#141A33; background-color:#FBF8F2; position:relative; overflow-x:clip;">
       <HomeDefs />
       <a class="skip" href="#main-content">Skip to content</a>
-      <HomeHeader onHome={onHome} />
+      <HomeHeader onHome={onHome} variant={chrome} ctaHref={ctaHref} ctaLabel={ctaLabel} />
       <main id="main-content" tabindex="-1">
         <slot />
       </main>
-      <HomeFooter />
+      <HomeFooter variant={chrome} />
     </div>
     <Attribution />
     <script>
-      // One script for the new-look pages: the phone menu, the stamp demo and the "I run a" picker.
-      // Every part checks that its markup is on the page, so /demo/ only runs the menu.
+      // One script for every page: the phone menu, the stamp demo and the "I run a" picker.
+      // Every part checks that its markup is on the page, so inner pages only run the menu.
       // Without JavaScript the pages read correctly in their starting state.
 
       const replay = (el: Element, cls: string) => {

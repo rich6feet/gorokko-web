@@ -1,21 +1,38 @@
 ---
-import { funnelLegalLinks } from '../../config/site';
+import { funnelLegalLinks, site } from '../../config/site';
 
+interface Props {
+  // 'minimal' = paid-traffic pages: legal links and a contact line only.
+  variant?: 'full' | 'minimal';
+}
+
+const { variant = 'full' } = Astro.props;
+const year = new Date().getFullYear();
 const legal = [
   { label: 'Privacy', href: funnelLegalLinks?.[0]?.href ?? '/privacy/' },
   { label: 'Terms', href: funnelLegalLinks?.[1]?.href ?? '/terms/' },
   { label: 'SMS terms', href: funnelLegalLinks?.[2]?.href ?? '/sms-terms/' },
 ];
+const pages = [
+  { label: 'Sample workroom', href: '/product/' },
+  { label: 'Ways to use Rokko', href: '/use-cases/' },
+  { label: 'Who it’s for', href: '/for/' },
+  { label: 'About', href: '/about/' },
+  { label: 'Guides', href: '/resources/' },
+];
+const links = variant === 'minimal' ? legal : [...pages, ...legal];
 ---
 
 <footer class="dark foot" style="background-color:#0F1640; color:#DDE1F2; padding:22px var(--g) 34px; z-index:9;">
   <svg class="edge" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><use href="#edge-9" fill="#0F1640" /></svg>
   <div style="position:relative; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 40px;">
-    <div style="display:flex; align-items:center; gap:16px; min-height:48px;"><img src="/assets/home/wordmark-white.svg" alt="Rokko" width="387" height="86" loading="lazy" style="width:104px; height:auto; display:block;"><span style="font-size:17px; font-weight:700;">Rokko by ServiceOS</span></div>
-    <nav aria-label="Footer" style="display:flex; flex-wrap:wrap; gap:0 26px;">
-      <a href="/about/">About</a>
-      <a href="/resources/">Guides</a>
-      {legal.map((item) => <a href={item.href}>{item.label}</a>)}
+    {variant === 'minimal' ? (
+      <p style="margin:0; font-size:17px; font-weight:700;">© {year} Rokko. Questions? <a href={`mailto:${site.contactEmail}`} style="text-decoration:underline; text-underline-offset:4px;">{site.contactEmail}</a></p>
+    ) : (
+      <div style="display:flex; align-items:center; gap:16px; min-height:48px;"><img src="/assets/home/wordmark-white.svg" alt="Rokko" width="387" height="86" loading="lazy" style="width:104px; height:auto; display:block;"><span style="font-size:17px; font-weight:700;">Rokko by ServiceOS</span></div>
+    )}
+    <nav aria-label={variant === 'minimal' ? 'Legal' : 'Footer'} style="display:flex; flex-wrap:wrap; gap:0 26px;">
+      {links.map((item) => <a href={item.href}>{item.label}</a>)}
     </nav>
   </div>
 </footer>

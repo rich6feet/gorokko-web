@@ -1,0 +1,25 @@
+---
+// Last strip of an inner page: Rokko waves, one button to the demo.
+import Band from './Band.astro';
+import { artUrl } from './art';
+import { site } from '../../config/site';
+
+interface Props {
+  title?: string;
+  body?: string;
+}
+
+const {
+  title = 'Show us where work gets stuck.',
+  body = 'Bring one question your team keeps asking. We’ll show you how Rokko could help.',
+} = Astro.props;
+---
+
+<Band tone="blue" edge={7} class="goodbye">
+  <div class="goodbye-say">
+    <h2 class="h-band">{title}</h2>
+    <p class="say">{body}</p>
+    <a class="btn btn-amber" href={site.demoPath}>Show me Rokko</a>
+  </div>
+  <img class="goodbye-art" src={artUrl('d2-wave-m.webp')} srcset={`${artUrl('d2-wave-m.webp')} 760w, ${artUrl('d2-wave.webp')} 1000w`} sizes="(max-width:700px) 74vw, (min-width:1560px) 500px, 32vw" alt="Rokko waving" width="1000" height="1115" loading="lazy" />
+</Band>

@@ -1,6 +1,6 @@
 # Rokko website
 
-The public marketing site for [gorokko.com](https://gorokko.com), built from the approved `03B / Quiet Wordspace` identity and the private canonical website handoff maintained in the local project workspace.
+The public marketing site for [gorokko.com](https://gorokko.com), in the "D expanded" look: Rokko the printed octopus, torn paper, Nunito, blue, navy, amber and cream.
 
 ## Local development
 
@@ -14,7 +14,24 @@ Production checks:
 ```sh
 npm run check
 npm run build
+npm run verify
+npm test
 ```
+
+## How the pages are built
+
+- `src/layouts/HomeLayout.astro` is the only layout. `chrome="minimal"` is for the `/go/` pages.
+- The homepage is `src/pages/index.astro` with `src/components/home/` and `src/styles/home.css`.
+- Every other page is put together from `src/components/page/`: `PageTop` (opening), `Band` (a strip
+  of torn paper), `Cards`, `Rows`, `Questions`, `Goodbye` (last strip), with `src/styles/pages.css`.
+- The sample workroom on `/product/` has its own styles in `src/styles/product-workspace.css`.
+- Rokko is always an "AI operator" (never an "AI assistant") and "he". The art is illustration: never
+  present it as a photo of real people or work.
+- Files in `public/assets/home/` and `public/fonts/` are cached for a year. Never replace one in
+  place: save it under a new name and point the page at that.
+- Icons and share cards: `node scripts/brand/render.mjs` (see the notes at the top of the file).
+
+`npm run verify` fails if the old brand, a dead link or a third-party font or script comes back.
 
 ## Publishing
 
@@ -76,7 +93,8 @@ discovery call on the GHL calendar embedded in the hero (`site.discoveryCalendar
   Keep Google auto-tagging on (adds `gclid`); Meta adds `fbclid` itself.
 - **Tags.** `site.googleTagId` / `site.metaPixelId` are null, so no tag code ships. Booked and
   qualified conversions are sent server-side from GHL workflows, not from the page.
-- **Legal links** on funnel pages come from `funnelLegalLinks` in `src/config/site.ts`.
+- **Legal links** in every footer come from `funnelLegalLinks` in `src/config/site.ts`. They point at
+  the ServiceOS LLC policies, which name GoRokko. `/privacy/`, `/terms/` and `/sms-terms/` only link there.
 
 ## Content approval gates
 
@@ -85,11 +103,11 @@ The following inputs remain fail-closed until the owner supplies approved values
 - public pricing and commercial terms;
 - named customer proof, screenshots, testimonials, and metrics;
 - production security architecture, compliance, and security contact;
-- legal entity, privacy policy, terms, and SMS program language;
+- a public status page (`/status/` only says how to reach us);
 - analytics and campaign IDs.
 
 The related routes exist for review but carry `noindex` metadata and do not invent missing content.
 
 ## Brand source
 
-Production pages use approved assets copied into `public/brand`. Private strategy, source handoff, and exploration folders are intentionally excluded from the public repository.
+Production pages use approved art copied into `public/assets/home` and icons in `public/brand`. The older `gorokko-*`, `icon-*` and `favicon*` files in `public/brand` are no longer used by the site; they stay because email signatures and old link previews may still load them. Private strategy, source handoff, and exploration folders are intentionally excluded from the public repository.

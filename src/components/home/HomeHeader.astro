@@ -1,17 +1,24 @@
 ---
-// Header for the new-look pages. It sits on top of the blue hero, which keeps --bar (66 px)
+// Header for every page. It sits on top of the blue or navy opening, which keeps --bar (66 px)
 // free for it. On the homepage the first two links jump within the page; elsewhere they go
-// to the homepage sections.
+// to the homepage sections. 'minimal' is for paid-traffic pages: logo and one button.
 interface Props {
   onHome?: boolean;
+  variant?: 'full' | 'minimal';
+  ctaHref?: string;
+  ctaLabel?: string;
 }
 
-const { onHome = false } = Astro.props;
+const { onHome = false, variant = 'full', ctaHref = '/demo/', ctaLabel = 'Show me Rokko' } = Astro.props;
 const at = onHome ? '' : '/';
 ---
 
 <header class="dark" style="position:absolute; top:0; left:0; right:0; box-sizing:border-box; height:var(--bar); color:#FFFFFF; display:flex; align-items:center; justify-content:space-between; padding:18px var(--g) 0; z-index:5;">
   <a href="/" aria-label="Rokko home" style="display:inline-flex; align-items:center; min-height:48px;"><img src="/assets/home/wordmark-white.svg" alt="Rokko" width="387" height="86" style="width:clamp(118px, 10.5vw, 160px); height:auto; display:block;"></a>
+  {variant === 'minimal' ? (
+    <a class="btn btn-amber" href={ctaHref} style="background-color:#FFB547; color:#141A33; min-height:48px; padding:0 20px; font-size:18px;">{ctaLabel}</a>
+  ) : (
+  <>
   <nav class="navlinks" aria-label="Main" style="display:flex; align-items:center; gap:clamp(18px, 2.6vw, 40.6px);">
     <a class="navlink" href={`${at}#how`} style="color:#FFFFFF;">How it works</a>
     <a class="navlink" href={`${at}#who`} style="color:#FFFFFF;">Who it’s for</a>
@@ -27,4 +34,6 @@ const at = onHome ? '' : '/';
       <a class="navlink" href="/demo/" style="color:#FFB547; font-weight:900;">Show me Rokko</a>
     </nav>
   </details>
+  </>
+  )}
 </header>

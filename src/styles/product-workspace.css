@@ -12,10 +12,11 @@
   min-height: 46rem;
   color: var(--msg-text-primary);
   font-family: var(--msg-font-sans);
-  font-size: 0.9rem;
+  font-size: 1rem;
+  font-weight: 700;
   line-height: 1.45;
   background: var(--msg-bg-app);
-  border: 1px solid var(--msg-border-strong);
+  border: 3px solid var(--msg-border-strong);
   border-radius: var(--msg-radius-lg);
   box-shadow: var(--msg-edge), var(--msg-shadow);
 }
@@ -24,6 +25,18 @@
 .messenger-app input,
 .messenger-app textarea {
   font: inherit;
+}
+
+.messenger-app strong,
+.messenger-app h2,
+.messenger-app h3 {
+  font-weight: 900;
+}
+
+.messenger-app img,
+.messenger-app svg {
+  display: block;
+  max-width: 100%;
 }
 
 .messenger-app button,
@@ -59,7 +72,9 @@
   grid-template-columns: var(--msg-sidebar-width) minmax(0, 1fr);
   width: 100%;
   height: 100%;
-  min-height: 46rem;
+  min-height: 0;
+  /* one row, no taller than the window, so the message box is never pushed out of sight */
+  grid-template-rows: minmax(0, 1fr);
   background: var(--msg-bg-panel);
   transition: grid-template-columns var(--msg-duration-enter) var(--msg-ease);
 }
@@ -101,49 +116,10 @@
 }
 
 .rokko-mark {
-  display: grid;
-  width: 70%;
-  height: 70%;
-  place-items: center;
-}
-
-.rokko-mark img {
-  grid-area: 1 / 1;
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
-}
-
-.rokko-mark__reverse {
-  display: none;
-}
-
-.messenger-app[data-theme='dark'] .rokko-mark__color,
-html[data-theme='dark'] .messenger-app:not([data-theme]) .rokko-mark__color {
-  display: none;
-}
-
-.messenger-app[data-theme='dark'] .rokko-mark__reverse,
-html[data-theme='dark'] .messenger-app:not([data-theme]) .rokko-mark__reverse {
-  display: block;
-}
-
-@media (prefers-color-scheme: dark) {
-  .messenger-app:not([data-theme]) .rokko-mark__color {
-    display: none;
-  }
-
-  .messenger-app:not([data-theme]) .rokko-mark__reverse {
-    display: block;
-  }
-
-  html[data-theme='light'] .messenger-app:not([data-theme]) .rokko-mark__color {
-    display: block;
-  }
-
-  html[data-theme='light'] .messenger-app:not([data-theme]) .rokko-mark__reverse {
-    display: none;
-  }
 }
 
 .messenger-workspace__copy {
@@ -160,12 +136,12 @@ html[data-theme='dark'] .messenger-app:not([data-theme]) .rokko-mark__reverse {
 }
 
 .messenger-workspace__copy strong {
-  font-size: 0.88rem;
+  font-size: 1rem;
 }
 
 .messenger-workspace__copy span {
   color: var(--msg-text-muted);
-  font-size: 0.72rem;
+  font-size: 0.85rem;
 }
 
 .icon-button,
@@ -222,8 +198,8 @@ html[data-theme='dark'] .messenger-app:not([data-theme]) .rokko-mark__reverse {
   margin: 0;
   padding: 0.45rem 0.65rem;
   color: var(--msg-text-faint);
-  font-size: 0.68rem;
-  font-weight: 700;
+  font-size: 0.8rem;
+  font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -251,7 +227,7 @@ html[data-theme='dark'] .messenger-app:not([data-theme]) .rokko-mark__reverse {
 
 .channel-button[aria-current='page'] {
   color: var(--msg-text-primary);
-  font-weight: 650;
+  font-weight: 800;
   background: var(--msg-bg-active);
 }
 
@@ -276,8 +252,8 @@ html[data-theme='dark'] .messenger-app:not([data-theme]) .rokko-mark__reverse {
   height: 1.75rem;
   place-items: center;
   color: var(--msg-text-primary);
-  font-size: 0.62rem;
-  font-weight: 750;
+  font-size: 0.74rem;
+  font-weight: 900;
   background: var(--msg-bg-active);
   border: 1px solid var(--msg-border);
   border-radius: 0.45rem;
@@ -290,6 +266,20 @@ html[data-theme='dark'] .messenger-app:not([data-theme]) .rokko-mark__reverse {
   background: var(--msg-offline);
   border: 2px solid var(--msg-bg-sidebar);
   border-radius: 50%;
+}
+
+.channel-button[aria-current='page'] {
+  --msg-text-faint: #ffffff;
+}
+
+/* the box around it already shows the focus ring */
+.messenger-app .message-composer textarea:focus-visible {
+  outline: 0;
+  box-shadow: none;
+}
+
+.channel-button .dm-avatar + .channel-button__label {
+  padding-left: 0.45rem;
 }
 
 .dm-avatar .presence-dot,
@@ -313,8 +303,8 @@ html[data-theme='dark'] .messenger-app:not([data-theme]) .rokko-mark__reverse {
   min-width: 1.25rem;
   padding: 0.1rem 0.38rem;
   color: var(--msg-on-accent);
-  font-size: 0.67rem;
-  font-weight: 750;
+  font-size: 0.78rem;
+  font-weight: 900;
   text-align: center;
   background: var(--msg-accent);
   border-radius: 999px;
@@ -334,7 +324,7 @@ html[data-theme='dark'] .messenger-app:not([data-theme]) .rokko-mark__reverse {
   gap: 0.2rem;
   padding: 0.8rem 1rem;
   color: var(--msg-text-muted);
-  font-size: 0.72rem;
+  font-size: 0.85rem;
   border-top: 1px solid var(--msg-border);
 }
 
@@ -343,7 +333,7 @@ html[data-theme='dark'] .messenger-app:not([data-theme]) .rokko-mark__reverse {
   align-items: center;
   gap: 0.4rem;
   color: var(--msg-text-primary);
-  font-weight: 650;
+  font-weight: 800;
 }
 
 .workspace-footer__status .presence-dot {
@@ -353,6 +343,7 @@ html[data-theme='dark'] .messenger-app:not([data-theme]) .rokko-mark__reverse {
 .messenger-main {
   display: grid;
   min-width: 0;
+  min-height: 0;
   grid-template-rows: auto minmax(0, 1fr) auto;
   background: var(--msg-bg-panel);
 }
@@ -382,14 +373,14 @@ html[data-theme='dark'] .messenger-app:not([data-theme]) .rokko-mark__reverse {
 }
 
 .messenger-topbar__context h2 {
-  font-size: 0.92rem;
-  font-weight: 750;
+  font-size: 1.06rem;
+  font-weight: 900;
 }
 
 .messenger-topbar__context p {
   margin-top: 0.12rem;
   color: var(--msg-text-muted);
-  font-size: 0.72rem;
+  font-size: 0.85rem;
 }
 
 .messenger-search {
@@ -429,14 +420,10 @@ html[data-theme='dark'] .messenger-app:not([data-theme]) .rokko-mark__reverse {
 .messenger-search kbd {
   padding: 0.15rem 0.35rem;
   color: var(--msg-text-faint);
-  font: 0.62rem var(--msg-font-mono);
+  font: 0.74rem var(--msg-font-mono);
   background: var(--msg-bg-hover);
   border: 1px solid var(--msg-border);
   border-radius: 0.3rem;
-}
-
-.theme-toggle {
-  margin-inline: 0.35rem 0.1rem;
 }
 
 .profile-control {
@@ -476,7 +463,7 @@ html[data-theme='dark'] .messenger-app:not([data-theme]) .rokko-mark__reverse {
 
 .profile-menu__identity span {
   color: var(--msg-text-muted);
-  font-size: 0.72rem;
+  font-size: 0.85rem;
 }
 
 .profile-menu button,
@@ -544,7 +531,7 @@ html[data-theme='dark'] .messenger-app:not([data-theme]) .rokko-mark__reverse {
   place-items: center;
   color: var(--msg-text-muted);
   font-size: 1.4rem;
-  font-weight: 700;
+  font-weight: 800;
   background: var(--msg-bg-panel);
   border: 1px solid var(--msg-border);
   border-radius: var(--msg-radius-sm);
@@ -562,7 +549,7 @@ html[data-theme='dark'] .messenger-app:not([data-theme]) .rokko-mark__reverse {
 .channel-welcome p {
   margin-top: 0.2rem;
   color: var(--msg-text-muted);
-  font-size: 0.78rem;
+  font-size: 0.9rem;
 }
 
 .message-row {
@@ -641,8 +628,8 @@ html[data-theme='dark'] .messenger-app:not([data-theme]) .rokko-mark__reverse {
   place-items: center;
   flex: 0 0 auto;
   color: var(--msg-text-primary);
-  font-size: 0.67rem;
-  font-weight: 750;
+  font-size: 0.78rem;
+  font-weight: 900;
   background: var(--msg-bg-active);
   border: 1px solid var(--msg-border);
   border-radius: 0.55rem;
@@ -684,13 +671,13 @@ html[data-theme='dark'] .messenger-app:not([data-theme]) .rokko-mark__reverse {
 }
 
 .message-meta strong {
-  font-size: 0.84rem;
+  font-size: 0.98rem;
 }
 
 .message-meta span,
 .message-meta time {
   color: var(--msg-text-faint);
-  font-size: 0.68rem;
+  font-size: 0.8rem;
 }
 
 .message-actions {
@@ -735,8 +722,8 @@ html[data-theme='dark'] .messenger-app:not([data-theme]) .rokko-mark__reverse {
 
 .approval-card__label {
   color: var(--msg-accent-text);
-  font-size: 0.68rem;
-  font-weight: 750;
+  font-size: 0.8rem;
+  font-weight: 900;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -744,7 +731,7 @@ html[data-theme='dark'] .messenger-app:not([data-theme]) .rokko-mark__reverse {
 .approval-card > p {
   margin: 0;
   color: var(--msg-text-muted);
-  font-size: 0.8rem;
+  font-size: 0.94rem;
 }
 
 .approval-card__actions {
@@ -757,8 +744,8 @@ html[data-theme='dark'] .messenger-app:not([data-theme]) .rokko-mark__reverse {
 .mini-button {
   min-width: auto;
   padding: 0 0.8rem;
-  font-size: 0.78rem;
-  font-weight: 700;
+  font-size: 0.9rem;
+  font-weight: 800;
   border: 1px solid var(--msg-border-strong);
 }
 
@@ -796,7 +783,7 @@ html[data-theme='dark'] .messenger-app:not([data-theme]) .rokko-mark__reverse {
   gap: 0.28rem;
   padding: 0 0.6rem;
   color: var(--msg-text-muted);
-  font-size: 0.72rem;
+  font-size: 0.85rem;
   border: 1px solid var(--msg-border);
   border-radius: 999px;
 }
@@ -820,7 +807,7 @@ html[data-theme='dark'] .messenger-app:not([data-theme]) .rokko-mark__reverse {
   margin-top: 0.45rem;
   padding: 0 0.45rem;
   color: var(--msg-text-muted);
-  font-size: 0.72rem;
+  font-size: 0.85rem;
 }
 
 .thread-link:hover {
@@ -839,8 +826,8 @@ html[data-theme='dark'] .messenger-app:not([data-theme]) .rokko-mark__reverse {
   place-items: center;
   margin-left: -0.25rem;
   color: var(--msg-text-primary);
-  font-size: 0.5rem;
-  font-weight: 750;
+  font-size: 0.62rem;
+  font-weight: 900;
   background: var(--msg-bg-active);
   border: 2px solid var(--msg-bg-panel);
   border-radius: 0.35rem;
@@ -871,7 +858,7 @@ html[data-theme='dark'] .messenger-app:not([data-theme]) .rokko-mark__reverse {
 .typing-indicator b {
   margin-left: 0.25rem;
   color: var(--msg-text-muted);
-  font-size: 0.72rem;
+  font-size: 0.85rem;
   font-weight: 500;
 }
 
@@ -997,7 +984,7 @@ html[data-theme='dark'] .messenger-app:not([data-theme]) .rokko-mark__reverse {
 
 .thread-header span {
   color: var(--msg-text-muted);
-  font-size: 0.7rem;
+  font-size: 0.82rem;
 }
 
 .thread-views {
@@ -1104,8 +1091,8 @@ html[data-theme='dark'] .messenger-app:not([data-theme]) .rokko-mark__reverse {
   z-index: 20;
   padding: 0.7rem 0.9rem;
   color: var(--msg-on-accent);
-  font-size: 0.75rem;
-  font-weight: 650;
+  font-size: 0.88rem;
+  font-weight: 800;
   background: var(--msg-accent);
   border-radius: var(--msg-radius-sm);
   box-shadow: var(--msg-shadow-menu);
@@ -1269,7 +1256,7 @@ html[data-theme='dark'] .messenger-app:not([data-theme]) .rokko-mark__reverse {
   }
 
   .messenger-app.is-sidebar-collapsed .workspace-footer__status {
-    font-size: 0.72rem;
+    font-size: 0.85rem;
   }
 
   .sidebar-collapse {
@@ -1294,7 +1281,7 @@ html[data-theme='dark'] .messenger-app:not([data-theme]) .rokko-mark__reverse {
   }
 
   .messenger-topbar__context h2 {
-    font-size: 0.82rem;
+    font-size: 0.96rem;
   }
 
   .messenger-search {
@@ -1314,11 +1301,7 @@ html[data-theme='dark'] .messenger-app:not([data-theme]) .rokko-mark__reverse {
     animation: menu-enter var(--msg-duration-enter) var(--msg-ease) both;
   }
 
-  .theme-toggle {
-    margin: 0;
-  }
-
-  .message-viewport {
+    .message-viewport {
     max-height: calc(42rem - 8.9rem);
   }
 

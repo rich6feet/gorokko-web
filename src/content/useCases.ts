@@ -71,7 +71,7 @@ export const useCases: UseCase[] = [
     slug: 'no-show-rescheduling',
     number: '04',
     title: 'Missed appointments',
-    short: 'Get a missed visit back on track without losing notes or double-booking the crew.',
+    short: 'Get a missed visit back on track without double-booking the crew or losing notes.',
     question: 'Which missed visits need a new time, and what can we offer?',
     friction: [
       'A missed visit creates customer, schedule, and crew work at the same time.',

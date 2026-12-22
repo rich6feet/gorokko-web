@@ -1,0 +1,27 @@
+---
+// One full-width strip of coloured paper with a torn top edge and printed speckle.
+import '../../styles/pages.css';
+
+interface Props {
+  tone: 'cream' | 'amber' | 'navy' | 'blue';
+  /** Which torn edge from HomeDefs (1-9). Neighbouring bands should differ. */
+  edge?: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
+  id?: string;
+  class?: string;
+}
+
+const { tone, edge = 2, id, class: extra } = Astro.props;
+const papers = {
+  cream: { fill: '#FBF8F2', ink: 'dusk', strength: 0.22 },
+  amber: { fill: '#FFB547', ink: 'dusk', strength: 0.3 },
+  navy: { fill: '#0F1640', ink: 'pale', strength: 0.28 },
+  blue: { fill: '#2B4BFF', ink: 'pale', strength: 0.5 },
+} as const;
+const paper = papers[tone];
+---
+
+<section id={id} class:list={['band', `band-${tone}`, (tone === 'navy' || tone === 'blue') && 'dark', extra]}>
+  <svg class="edge" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><use href={`#edge-${edge}`} fill={paper.fill} /></svg>
+  <svg class="ink" aria-hidden="true" style={`opacity:${paper.strength};`}><rect width="100%" height="100%" fill={`url(#${paper.ink})`} /></svg>
+  <div class="band-in"><slot /></div>
+</section>

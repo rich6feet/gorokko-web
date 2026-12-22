@@ -1,33 +1,24 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import HomeLayout from '../layouts/HomeLayout.astro';
+import PageTop from '../components/page/PageTop.astro';
 ---
 
-<BaseLayout
-  title="Page not found — Rokko"
+<HomeLayout
+  title="Page not found"
   description="The page you requested is not available."
   noindex
+  themeColor="#0F1640"
 >
-  <section class="not-found">
-    <div class="container--content not-found__grid">
-      <div>
-        <p class="eyebrow">404 / Wrong turn</p>
-        <h1>There’s nothing at this address.</h1>
-      </div>
-      <div>
-        <p class="deck">Head back home or open the sample workroom to see how Rokko works.</p>
-        <div class="button-row">
-          <a class="button button--primary" href="/">Return home</a>
-          <a class="button button--secondary" href="/product/">Open the sample workroom</a>
-        </div>
-      </div>
-    </div>
-  </section>
-</BaseLayout>
-
-<style>
-  .not-found { min-height: 70vh; padding-block: clamp(5rem, 12vw, 11rem); }
-  .not-found__grid { display: grid; gap: clamp(3rem, 8vw, 8rem); align-items: end; }
-  .not-found h1 { max-width: 12ch; }
-  .not-found .deck { margin-bottom: 2rem; }
-  @media (min-width: 48rem) { .not-found__grid { grid-template-columns: 1.2fr 0.8fr; } }
-</style>
+  <PageTop
+    title="There’s nothing at this address."
+    lede="Head back home, or open the sample workroom to see how Rokko works."
+    tone="navy"
+    pose="think"
+    alt="Rokko puzzled"
+  >
+    <p class="top-row">
+      <a class="btn btn-amber" href="/">Return home</a>
+      <a href="/product/">Open the sample workroom</a>
+    </p>
+  </PageTop>
+</HomeLayout>

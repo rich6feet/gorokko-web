@@ -1,0 +1,21 @@
+---
+// "Fair questions." as on the homepage: every answer is open, nothing to click.
+import Band from './Band.astro';
+import { poseImage } from './art';
+
+interface Props {
+  title: string;
+  items: { q: string; a: string }[];
+}
+
+const { title, items } = Astro.props;
+const mood = poseImage('mood');
+---
+
+<Band tone="navy" edge={9} class="questions">
+  <img class="questions-art" src={mood.src} srcset={mood.srcset} sizes="(max-width:700px) 20vw, 210px" alt="" width={mood.width} height={mood.height} loading="lazy" />
+  <h2 class="h-band">{title}</h2>
+  <div class="questions-list">
+    {items.map((item) => <div><h3>{item.q}</h3><p>{item.a}</p></div>)}
+  </div>
+</Band>

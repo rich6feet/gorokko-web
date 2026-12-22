@@ -18,10 +18,7 @@ const initialThreadId = `${initialChannel.id}:owner-answer`;
     <aside id="workspace-sidebar" class="messenger-sidebar" aria-label="Workroom navigation" data-sidebar>
       <div class="messenger-workspace">
         <div class="messenger-workspace__mark" aria-hidden="true">
-          <span class="rokko-mark">
-            <img class="rokko-mark__color" src="/brand/gorokko-symbol-color.svg" alt="" width="22" height="26" />
-            <img class="rokko-mark__reverse" src="/brand/gorokko-symbol-reverse.svg" alt="" width="22" height="26" />
-          </span>
+          <img class="rokko-mark" src="/assets/home/rokko-face.v1.webp" alt="" width="96" height="96" />
         </div>
         <div class="messenger-workspace__copy">
           <strong>Rokko workroom</strong>
@@ -51,10 +48,7 @@ const initialThreadId = `${initialChannel.id}:owner-answer`;
                 ) : (
                   <span class="dm-avatar" aria-hidden="true">
                     {channel.id === 'rokko-dm' ? (
-                      <span class="rokko-mark">
-                        <img class="rokko-mark__color" src="/brand/gorokko-symbol-color.svg" alt="" width="17" height="20" />
-                        <img class="rokko-mark__reverse" src="/brand/gorokko-symbol-reverse.svg" alt="" width="17" height="20" />
-                      </span>
+                      <img class="rokko-mark" src="/assets/home/rokko-face.v1.webp" alt="" width="96" height="96" />
                     ) : 'MC'}
                     <span class:list={['presence-dot', `presence-dot--${channel.presence ?? 'offline'}`]}></span>
                   </span>
@@ -93,9 +87,6 @@ const initialThreadId = `${initialChannel.id}:owner-answer`;
         <button class="icon-button mobile-only" type="button" aria-label="Open search" data-search-toggle>
           <i data-lucide="search" aria-hidden="true"></i>
         </button>
-        <button class="icon-button theme-toggle" type="button" aria-label="Switch color theme" data-theme-toggle>
-          <i data-lucide="moon" aria-hidden="true" data-theme-icon></i>
-        </button>
         <div class="profile-control">
           <button class="profile-button" type="button" aria-label="Open user menu" aria-expanded="false" data-profile-toggle>
             <span class="topbar-avatar" aria-hidden="true">MC<span class="presence-dot presence-dot--online"></span></span>
@@ -106,10 +97,6 @@ const initialThreadId = `${initialChannel.id}:owner-answer`;
               <strong>Maya Chen</strong>
               <span>Owner view · sample only</span>
             </div>
-            <button type="button" role="menuitem" data-theme-auto>
-              <i data-lucide="monitor" aria-hidden="true"></i>
-              Follow my device theme
-            </button>
             <a href="/security/" role="menuitem">
               <i data-lucide="shield-check" aria-hidden="true"></i>
               How we handle your data
@@ -142,10 +129,7 @@ const initialThreadId = `${initialChannel.id}:owner-answer`;
                   <div class:list={['message-avatar-wrap', message.presence && `has-presence`]}>
                     <div class:list={['message-avatar', `message-avatar--${message.avatarKind ?? 'person'}`]} aria-hidden="true">
                       {message.avatarKind === 'rokko' ? (
-                        <span class="rokko-mark">
-                          <img class="rokko-mark__color" src="/brand/gorokko-symbol-color.svg" alt="" width="20" height="24" />
-                          <img class="rokko-mark__reverse" src="/brand/gorokko-symbol-reverse.svg" alt="" width="20" height="24" />
-                        </span>
+                        <img class="rokko-mark" src="/assets/home/rokko-face.v1.webp" alt="" width="96" height="96" />
                       ) : message.avatar}
                     </div>
                     {message.presence && <span class:list={['presence-dot', `presence-dot--${message.presence}`]}></span>}
@@ -254,10 +238,7 @@ const initialThreadId = `${initialChannel.id}:owner-answer`;
             <article class="thread-parent">
               <div class:list={['message-avatar', `message-avatar--${message.avatarKind ?? 'person'}`]} aria-hidden="true">
                 {message.avatarKind === 'rokko' ? (
-                  <span class="rokko-mark">
-                    <img class="rokko-mark__color" src="/brand/gorokko-symbol-color.svg" alt="" width="19" height="22" />
-                    <img class="rokko-mark__reverse" src="/brand/gorokko-symbol-reverse.svg" alt="" width="19" height="22" />
-                  </span>
+                  <img class="rokko-mark" src="/assets/home/rokko-face.v1.webp" alt="" width="96" height="96" />
                 ) : message.avatar}
               </div>
               <div>
@@ -270,10 +251,7 @@ const initialThreadId = `${initialChannel.id}:owner-answer`;
                 <article class="thread-reply" style={`--message-index:${replyIndex}`}>
                   <div class:list={['message-avatar', `message-avatar--${reply.avatarKind ?? 'person'}`]} aria-hidden="true">
                     {reply.avatarKind === 'rokko' ? (
-                      <span class="rokko-mark">
-                        <img class="rokko-mark__color" src="/brand/gorokko-symbol-color.svg" alt="" width="17" height="20" />
-                        <img class="rokko-mark__reverse" src="/brand/gorokko-symbol-reverse.svg" alt="" width="17" height="20" />
-                      </span>
+                      <img class="rokko-mark" src="/assets/home/rokko-face.v1.webp" alt="" width="96" height="96" />
                     ) : reply.avatar}
                   </div>
                   <div><div class="message-meta"><strong>{reply.author}</strong><time>{reply.time}</time></div><p>{reply.body}</p></div>
@@ -302,15 +280,21 @@ const initialThreadId = `${initialChannel.id}:owner-answer`;
 </section>
 
 <script>
-  type ThemeChoice = 'light' | 'dark' | null;
-  type LucideApi = { createIcons: (options?: Record<string, unknown>) => void };
+  // Only the icons this page uses, bundled with the site (no third-party script).
+  import {
+    ArrowUp, ChevronDown, Copy, MessageSquare, PanelLeft, PanelLeftClose, PanelLeftOpen,
+    Pencil, Search, ShieldCheck, Smile, SmilePlus, X, createIcons,
+  } from 'lucide';
+
+  const icons = {
+    ArrowUp, ChevronDown, Copy, MessageSquare, PanelLeft, PanelLeftClose, PanelLeftOpen,
+    Pencil, Search, ShieldCheck, Smile, SmilePlus, X,
+  };
 
   const setupMessenger = (app: HTMLElement) => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
     const mobileViewport = window.matchMedia('(max-width: 47.99rem)');
     const switchDelay = () => reducedMotion.matches ? 0 : 150;
-    let themeOverride: ThemeChoice = null;
     let activeChannel = 'owner-brief';
     let activeThreadId = 'owner-brief:owner-answer';
     let typingTimer = 0;
@@ -337,10 +321,8 @@ const initialThreadId = `${initialChannel.id}:owner-answer`;
     const emojiPicker = $<HTMLElement>('[data-emoji-picker]');
     const emojiTrigger = $<HTMLButtonElement>('[data-emoji-trigger]');
 
-    const lucide = () => (window as Window & { lucide?: LucideApi }).lucide;
-    const refreshIcons = () => window.requestAnimationFrame(() => lucide()?.createIcons({ attrs: { 'stroke-width': 1.8 } }));
-    if (document.readyState === 'complete') refreshIcons();
-    else window.addEventListener('load', refreshIcons, { once: true });
+    const refreshIcons = () => createIcons({ icons, attrs: { 'stroke-width': 2.4 } });
+    refreshIcons();
 
     const announce = (message: string) => {
       if (!announcer) return;
@@ -356,60 +338,6 @@ const initialThreadId = `${initialChannel.id}:owner-answer`;
       window.setTimeout(() => toast.classList.add('is-hiding'), 1800);
       window.setTimeout(() => { toast.hidden = true; }, reducedMotion.matches ? 1850 : 2050);
     };
-
-    const pageTheme = (): ThemeChoice => {
-      const theme = document.documentElement.dataset.theme;
-      return theme === 'light' || theme === 'dark' ? theme : null;
-    };
-    const currentTheme = () => themeOverride ?? (systemTheme.matches ? 'dark' : 'light');
-    const syncThemeControl = () => {
-      const theme = currentTheme();
-      const control = $<HTMLButtonElement>('[data-theme-toggle]');
-      const icon = $<HTMLElement>('[data-theme-icon]');
-      if (!control || !icon) return;
-      control.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`);
-      icon.setAttribute('data-lucide', theme === 'dark' ? 'sun' : 'moon');
-      refreshIcons();
-    };
-
-    const syncFromPageTheme = () => {
-      themeOverride = pageTheme();
-      if (themeOverride) app.dataset.theme = themeOverride;
-      else delete app.dataset.theme;
-      syncThemeControl();
-    };
-
-    const setSharedTheme = (theme: ThemeChoice) => {
-      themeOverride = theme;
-      if (theme) {
-        document.documentElement.dataset.theme = theme;
-        app.dataset.theme = theme;
-      } else {
-        delete document.documentElement.dataset.theme;
-        delete app.dataset.theme;
-      }
-      syncThemeControl();
-      window.dispatchEvent(new CustomEvent('rokko:themechange', { detail: { theme: currentTheme() } }));
-    };
-
-    $<HTMLButtonElement>('[data-theme-toggle]')?.addEventListener('click', () => {
-      const nextTheme = currentTheme() === 'dark' ? 'light' : 'dark';
-      setSharedTheme(nextTheme);
-      announce(`${nextTheme} theme selected for this visit`);
-    });
-
-    $<HTMLButtonElement>('[data-theme-auto]')?.addEventListener('click', () => {
-      setSharedTheme(null);
-      if (profileMenu) profileMenu.hidden = true;
-      profileToggle?.setAttribute('aria-expanded', 'false');
-      announce('Theme now follows your device');
-    });
-
-    systemTheme.addEventListener('change', () => {
-      if (themeOverride === null) syncThemeControl();
-    });
-    new MutationObserver(syncFromPageTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-    syncFromPageTheme();
 
     const closeProfileMenu = () => {
       if (profileMenu) profileMenu.hidden = true;
@@ -614,21 +542,12 @@ const initialThreadId = `${initialChannel.id}:owner-answer`;
       avatar.className = `message-avatar message-avatar--${kind}`;
       avatar.setAttribute('aria-hidden', 'true');
       if (kind === 'rokko') {
-        const mark = document.createElement('span');
+        const mark = document.createElement('img');
         mark.className = 'rokko-mark';
-        const colorImage = document.createElement('img');
-        colorImage.className = 'rokko-mark__color';
-        colorImage.src = '/brand/gorokko-symbol-color.svg';
-        colorImage.alt = '';
-        colorImage.width = 20;
-        colorImage.height = 24;
-        const reverseImage = document.createElement('img');
-        reverseImage.className = 'rokko-mark__reverse';
-        reverseImage.src = '/brand/gorokko-symbol-reverse.svg';
-        reverseImage.alt = '';
-        reverseImage.width = 20;
-        reverseImage.height = 24;
-        mark.append(colorImage, reverseImage);
+        mark.src = '/assets/home/rokko-face.v1.webp';
+        mark.alt = '';
+        mark.width = 96;
+        mark.height = 96;
         avatar.append(mark);
       } else avatar.textContent = initials;
       wrap.append(avatar);

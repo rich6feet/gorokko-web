@@ -1,0 +1,25 @@
+---
+// Torn paper cards, slightly crooked. On amber paper they are cream and navy; elsewhere amber and navy.
+import '../../styles/pages.css';
+
+interface Props {
+  items: { title?: string; body: string }[];
+  on: 'cream' | 'amber' | 'navy';
+  /** Heading level of the card titles. */
+  level?: 2 | 3;
+}
+
+const { items, on, level = 3 } = Astro.props;
+const Title = `h${level}` as 'h2' | 'h3';
+const light = on === 'amber' ? 'card-cream' : 'card-amber';
+const dark = on === 'navy' ? 'card-cream' : 'card-navy';
+---
+
+<ul class:list={['cards', `cards-${items.length}`]}>
+  {items.map((item, index) => (
+    <li class:list={['card', `torn-${(index % 3) + 3}`, index % 2 ? dark : light]}>
+      {item.title && <Title class="card-title">{item.title}</Title>}
+      <p class:list={[item.title ? 'card-body' : 'card-title']}>{item.body}</p>
+    </li>
+  ))}
+</ul>

@@ -1,0 +1,34 @@
+---
+// Opening of every inner page: big typed title, one line of explanation, one picture.
+// It leaves --bar free at the top for HomeHeader. The next Band's torn edge overlaps its foot.
+import '../../styles/pages.css';
+import { poseImage, type PoseName } from './art';
+
+interface Props {
+  title: string;
+  lede?: string;
+  tone?: 'blue' | 'navy';
+  pose?: PoseName;
+  /** Leave empty when the picture only decorates. */
+  alt?: string;
+}
+
+const { title, lede, tone = 'blue', pose, alt = '' } = Astro.props;
+const picture = pose ? poseImage(pose) : null;
+const long = title.length > 34;
+---
+
+<section class:list={['dark', 'top', `top-${tone}`, picture && `top-${picture.fit}`]}>
+  <svg class="ink" aria-hidden="true" style={`opacity:${tone === 'navy' ? 0.28 : 0.5};`}><rect width="100%" height="100%" fill="url(#pale)" /></svg>
+  <div class="top-in">
+    <div class="top-say">
+      <h1 class:list={['top-title', long && 'top-title-long']}>{title}</h1>
+      {lede && <p class="top-lede">{lede}</p>}
+      <slot />
+    </div>
+    {picture && (
+      <img class="top-art" src={picture.src} srcset={picture.srcset} sizes={picture.sizes} alt={alt} width={picture.width} height={picture.height} />
+    )}
+    <slot name="art" />
+  </div>
+</section>
